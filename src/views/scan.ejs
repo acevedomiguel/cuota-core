@@ -10,7 +10,7 @@
     <p class="notice error" role="alert"><%= error %></p>
   <% } %>
 
-  <form action="/scan" method="post" enctype="multipart/form-data" novalidate>
+  <form action="/scan" method="post" enctype="multipart/form-data" novalidate data-scan-form>
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
     <div class="form-grid">
@@ -23,7 +23,8 @@
       </div>
 
       <div class="form-aside">
-        <button class="btn" type="submit">Read the photo</button>
+        <button class="btn" type="submit" data-scan-submit>Read the photo</button>
+        <span class="scan-loading" data-scan-loading role="status" aria-live="polite" hidden>Reading your photo…</span>
         <p class="hint">The amount is read from the picture and pre-filled for you to check. Nothing is saved until you confirm.</p>
         <p class="hint">The photo is sent to DeepSeek to be read.</p>
       </div>
@@ -35,6 +36,30 @@
 </main>
 
 <%- include("_nav", { active: active }) %>
+<script>
+  const scanForm = document.querySelector("[data-scan-form]");
+  const scanSubmit = document.querySelector("[data-scan-submit]");
+  const scanLoading = document.querySelector("[data-scan-loading]");
+  if (scanForm && scanSubmit && scanLoading) {
+    scanForm.addEventListener("submit", function () {
+      // A read takes a moment, so show the busy state and disable the button
+      // as soon as the form is submitted. The button carries no data, so
+      // disabling it drops nothing from the upload (unlike a select, which is
+      // why the analytics year form leaves its control enabled).
+      scanLoading.hidden = false;
+      scanSubmit.disabled = true;
+      scanForm.setAttribute("aria-busy", "true");
+    });
+    // If the page is shown again — the read failed and the server rendered the
+    // form afresh, the user navigated back, or the navigation was cancelled —
+    // clear the busy state so the button is usable and can be retried.
+    window.addEventListener("pageshow", function () {
+      scanLoading.hidden = true;
+      scanSubmit.disabled = false;
+      scanForm.removeAttribute("aria-busy");
+    });
+  }
+</script>
 <script type="module">
   /* Best-effort: shrink a large photo in the browser so mobile uploads are
      quick. Strictly an enhancement — if anything here fails, the original file
