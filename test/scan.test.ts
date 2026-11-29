@@ -167,11 +167,14 @@ describe("GET /scan", () => {
 		const session = await signUpAndLogIn("mike@example.com");
 		const html = await getPage(session, "/scan");
 
+		// The hooks are on the elements themselves, not just named in the script.
+		expect(html).toMatch(/<form[^>]*data-scan-form/);
+		expect(html).toMatch(/<button[^>]*data-scan-submit/);
 		// The indicator is a live region, present but hidden until the read is
 		// in flight — a region that appears only when it changes is not announced.
-		expect(html).toMatch(/data-scan-loading[^>]*role="status"/);
-		expect(html).toMatch(/data-scan-loading[^>]*aria-live="polite"/);
-		expect(html).toMatch(/data-scan-loading[^>]*hidden/);
+		expect(html).toMatch(/<span[^>]*data-scan-loading[^>]*role="status"/);
+		expect(html).toMatch(/<span[^>]*data-scan-loading[^>]*aria-live="polite"/);
+		expect(html).toMatch(/<span[^>]*data-scan-loading[^>]*hidden/);
 		expect(html).toContain("Reading your photo");
 
 		const { form, submit, loading, windowListeners } = runScanScript(html);
@@ -189,7 +192,8 @@ describe("GET /scan", () => {
 
 		// A failed read renders the scan page afresh and a back navigation may
 		// restore it from bfcache; both must leave the button usable for a retry.
-		windowListeners.pageshow[0]?.();
+		expect(windowListeners.pageshow).toHaveLength(1);
+		windowListeners.pageshow[0]();
 		expect(loading.hidden).toBe(true);
 		expect(submit.disabled).toBe(false);
 	});

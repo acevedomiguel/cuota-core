@@ -522,8 +522,9 @@ a:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
-/* A button that is disabled while work is in flight (a photo being read, a
-   passkey being used) must not look the same as one that is ready. */
+/* A disabled button must not look the same as one that is ready: a photo being
+   read, a passkey being used, or a passkey control that this device does not
+   support. */
 .btn:disabled { opacity: 0.6; cursor: default; }
 
 /* ---------- login ---------- */
