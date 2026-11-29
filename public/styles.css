@@ -522,6 +522,10 @@ a:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
+/* A button that is disabled while work is in flight (a photo being read, a
+   passkey being used) must not look the same as one that is ready. */
+.btn:disabled { opacity: 0.6; cursor: default; }
+
 /* ---------- login ---------- */
 
 .login {
@@ -626,10 +630,9 @@ a:focus-visible {
   color: var(--ink);
 }
 .year-form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Shown only while the year change navigates (see the inline script). */
-.year-loading { font-size: 0.8125rem; font-weight: 550; color: var(--ink-2); }
-/* Shown only while a scanned photo is read (see the inline script). */
-.scan-loading { font-size: 0.8125rem; font-weight: 550; color: var(--ink-2); }
+/* Shown only while the year change navigates (see the inline script), or while
+   a scanned photo is read. */
+.year-loading, .scan-loading { font-size: 0.8125rem; font-weight: 550; color: var(--ink-2); }
 
 /* 12 monthly bars, each scaled by --h to a share of the busiest month */
 .chart-months {

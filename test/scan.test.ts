@@ -1,5 +1,6 @@
 import { env } from "./harness.js";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { runInNewContext } from "node:vm";
 import { MAX_IMAGE_BYTES } from "../src/deepseek.js";
 import { MAX_UPLOAD_BYTES, imageProblem, prefillNotice, prefillValues } from "../src/routes/scan.js";
 import { getPage, initDb, postMultipart, signUpAndLogIn } from "./helpers.js";
@@ -44,6 +45,59 @@ afterEach(() => vi.unstubAllGlobals());
 
 const countExpenses = async () =>
 	Number((await env.DB.prepare("SELECT COUNT(*) AS n FROM expenses").first<{ n: number }>())?.n ?? 0);
+
+/**
+ * Runs the scan page's inline busy-state script against a minimal DOM stub, so
+ * the wiring is exercised rather than only its source text. The element stubs
+ * start in the page's initial state: the indicator hidden, the button enabled.
+ */
+function runScanScript(html: string) {
+	const script =
+		(html.match(/<script>([\s\S]*?)<\/script>/g) ?? [])
+			.map((block) => block.slice("<script>".length, -"</script>".length))
+			.find((block) => block.includes("scanSubmit")) ?? "";
+
+	interface StubElement {
+		hidden: boolean;
+		disabled: boolean;
+		listeners: Record<string, Array<() => void>>;
+		addEventListener(type: string, handler: () => void): void;
+		fire(type: string): void;
+	}
+
+	const element = (): StubElement => ({
+		hidden: true,
+		disabled: false,
+		listeners: {},
+		addEventListener(type, handler) {
+			(this.listeners[type] ??= []).push(handler);
+		},
+		fire(type) {
+			for (const handler of this.listeners[type] ?? []) handler();
+		},
+	});
+
+	const form = element();
+	const submit = element();
+	const loading = element();
+	const bySelector: Record<string, StubElement> = {
+		"[data-scan-form]": form,
+		"[data-scan-submit]": submit,
+		"[data-scan-loading]": loading,
+	};
+	const windowListeners: Record<string, Array<() => void>> = {};
+
+	runInNewContext(script, {
+		document: { querySelector: (selector: string) => bySelector[selector] ?? null },
+		window: {
+			addEventListener: (type: string, handler: () => void) => {
+				(windowListeners[type] ??= []).push(handler);
+			},
+		},
+	});
+
+	return { form, submit, loading, windowListeners };
+}
 
 describe("imageProblem", () => {
 	it("passes an acceptable image and flags bad types and oversize files", () => {
@@ -112,20 +166,32 @@ describe("GET /scan", () => {
 	it("shows a busy state while a photo is read and restores the button afterwards", async () => {
 		const session = await signUpAndLogIn("mike@example.com");
 		const html = await getPage(session, "/scan");
-		// The indicator is a live region, hidden until the read is in flight.
-		expect(html).toMatch(/data-scan-loading[^>]*role="status"[^>]*aria-live="polite"[^>]*hidden/);
+
+		// The indicator is a live region, present but hidden until the read is
+		// in flight — a region that appears only when it changes is not announced.
+		expect(html).toMatch(/data-scan-loading[^>]*role="status"/);
+		expect(html).toMatch(/data-scan-loading[^>]*aria-live="polite"/);
+		expect(html).toMatch(/data-scan-loading[^>]*hidden/);
 		expect(html).toContain("Reading your photo");
 
-		const script =
-			(html.match(/<script>([\s\S]*?)<\/script>/g) ?? [])
-				.map((block) => block.slice("<script>".length, -"</script>".length))
-				.find((block) => block.includes("scanSubmit")) ?? "";
-		expect(script).toContain("scanLoading.hidden = false");
-		expect(script).toContain("scanSubmit.disabled = true");
-		// The button carries no data, so disabling it on submit is safe; a
-		// later show of the page (a failed read, a back navigation, a cancelled
-		// upload) must re-enable it so the user can retry.
-		expect(script).toContain("scanSubmit.disabled = false");
+		const { form, submit, loading, windowListeners } = runScanScript(html);
+		// The handler is on the form, not on the window.
+		expect(form.listeners.submit).toHaveLength(1);
+		expect(windowListeners.submit ?? []).toHaveLength(0);
+
+		// Nothing is busy before the read starts.
+		expect(loading.hidden).toBe(true);
+		expect(submit.disabled).toBe(false);
+
+		form.fire("submit");
+		expect(loading.hidden).toBe(false);
+		expect(submit.disabled).toBe(true);
+
+		// A failed read renders the scan page afresh and a back navigation may
+		// restore it from bfcache; both must leave the button usable for a retry.
+		windowListeners.pageshow[0]?.();
+		expect(loading.hidden).toBe(true);
+		expect(submit.disabled).toBe(false);
 	});
 });
 

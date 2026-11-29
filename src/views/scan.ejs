@@ -42,21 +42,19 @@
   const scanLoading = document.querySelector("[data-scan-loading]");
   if (scanForm && scanSubmit && scanLoading) {
     scanForm.addEventListener("submit", function () {
-      // A read takes a moment, so show the busy state and disable the button
-      // as soon as the form is submitted. The button carries no data, so
-      // disabling it drops nothing from the upload (unlike a select, which is
-      // why the analytics year form leaves its control enabled).
+      // A read takes a moment, so show the busy state and disable the button as
+      // soon as the form is submitted. The button carries no data, so disabling
+      // it drops nothing from the upload (unlike a select, which is why the
+      // analytics year form leaves its control enabled).
       scanLoading.hidden = false;
       scanSubmit.disabled = true;
-      scanForm.setAttribute("aria-busy", "true");
     });
-    // If the page is shown again — the read failed and the server rendered the
-    // form afresh, the user navigated back, or the navigation was cancelled —
-    // clear the busy state so the button is usable and can be retried.
+    // A failed read renders the scan page afresh, and a back navigation may
+    // restore it from bfcache; either way the button must be usable again so
+    // the user can retry. Clearing on every show covers both.
     window.addEventListener("pageshow", function () {
       scanLoading.hidden = true;
       scanSubmit.disabled = false;
-      scanForm.removeAttribute("aria-busy");
     });
   }
 </script>
