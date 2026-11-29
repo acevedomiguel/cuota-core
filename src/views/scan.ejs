@@ -25,7 +25,7 @@
       <div class="form-aside">
         <button class="btn" type="submit" data-scan-submit>Read the photo</button>
         <span class="scan-loading" data-scan-loading role="status" aria-live="polite" hidden>Reading your photo…</span>
-        <button class="btn secondary" type="button" data-scan-cancel hidden>Cancel</button>
+        <button class="btn secondary scan-cancel" type="button" data-scan-cancel hidden>Cancel</button>
         <p class="hint">The amount is read from the picture and pre-filled for you to check. Nothing is saved until you confirm.</p>
         <p class="hint">The photo is sent to DeepSeek to be read.</p>
       </div>
@@ -49,6 +49,10 @@
       scanLoading.hidden = !busy;
       scanCancel.hidden = !busy;
       scanSubmit.disabled = busy;
+      // Below the desktop layout the aside is plain inline flow, so at phone
+      // widths the indicator and Cancel would wrap into each other. The class
+      // lets the stylesheet give the busy controls a row each.
+      scanForm.classList.toggle("scan-busy", busy);
     };
     // Abandon a read in flight: stop the navigation and put the form back so it
     // can be tried again. The browser's own Stop leaves the page in place with

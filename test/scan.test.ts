@@ -62,27 +62,39 @@ function runScanScript(html: string) {
 		hidden: boolean;
 		disabled: boolean;
 		focused: boolean;
+		classes: Set<string>;
+		classList: { toggle(name: string, on: boolean): void };
 		listeners: Record<string, Array<() => void>>;
 		addEventListener(type: string, handler: () => void): void;
 		fire(type: string): void;
 		focus(): void;
 	}
 
-	const element = (): StubElement => ({
-		hidden: true,
-		disabled: false,
-		focused: false,
-		listeners: {},
-		addEventListener(type, handler) {
-			(this.listeners[type] ??= []).push(handler);
-		},
-		fire(type) {
-			for (const handler of this.listeners[type] ?? []) handler();
-		},
-		focus() {
-			this.focused = true;
-		},
-	});
+	const element = (): StubElement => {
+		const classes = new Set<string>();
+		return {
+			hidden: true,
+			disabled: false,
+			focused: false,
+			classes,
+			classList: {
+				toggle(name: string, on: boolean) {
+					if (on) classes.add(name);
+					else classes.delete(name);
+				},
+			},
+			listeners: {},
+			addEventListener(type, handler) {
+				(this.listeners[type] ??= []).push(handler);
+			},
+			fire(type) {
+				for (const handler of this.listeners[type] ?? []) handler();
+			},
+			focus() {
+				this.focused = true;
+			},
+		};
+	};
 
 	const form = element();
 	const submit = element();
@@ -202,11 +214,14 @@ describe("GET /scan", () => {
 		expect(loading.hidden).toBe(true);
 		expect(cancel.hidden).toBe(true);
 		expect(submit.disabled).toBe(false);
+		expect(form.classes.has("scan-busy")).toBe(false);
 
 		form.fire("submit");
 		expect(loading.hidden).toBe(false);
 		expect(cancel.hidden).toBe(false);
 		expect(submit.disabled).toBe(true);
+		// The class drives the phone-width layout of the busy controls.
+		expect(form.classes.has("scan-busy")).toBe(true);
 
 		// Cancel stops the navigation and puts the form back, focused, for a retry.
 		cancel.fire("click");
@@ -237,6 +252,7 @@ describe("GET /scan", () => {
 		expect(loading.hidden).toBe(true);
 		expect(cancel.hidden).toBe(true);
 		expect(submit.disabled).toBe(false);
+		expect(form.classes.has("scan-busy")).toBe(false);
 	});
 });
 
