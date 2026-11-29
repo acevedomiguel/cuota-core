@@ -639,6 +639,14 @@ a:focus-visible {
    a scanned photo is read. */
 .year-loading, .scan-loading { font-size: 0.8125rem; font-weight: 550; color: var(--ink-2); }
 
+/* A read in flight adds two controls to the aside. Above 64rem the aside is a
+   grid and each already has its own row; below it the aside is plain inline
+   flow, where the indicator and Cancel wrap into each other — at 320px the
+   Cancel button lands on top of the wrapped status text. While busy, give the
+   busy controls a row each instead. */
+.scan-busy .scan-loading,
+.scan-busy .scan-cancel { display: block; }
+
 /* 12 monthly bars, each scaled by --h to a share of the busiest month */
 .chart-months {
   display: grid;
