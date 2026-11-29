@@ -25,6 +25,7 @@
       <div class="form-aside">
         <button class="btn" type="submit" data-scan-submit>Read the photo</button>
         <span class="scan-loading" data-scan-loading role="status" aria-live="polite" hidden>Reading your photo…</span>
+        <button class="btn secondary" type="button" data-scan-cancel hidden>Cancel</button>
         <p class="hint">The amount is read from the picture and pre-filled for you to check. Nothing is saved until you confirm.</p>
         <p class="hint">The photo is sent to DeepSeek to be read.</p>
       </div>
@@ -40,21 +41,40 @@
   const scanForm = document.querySelector("[data-scan-form]");
   const scanSubmit = document.querySelector("[data-scan-submit]");
   const scanLoading = document.querySelector("[data-scan-loading]");
-  if (scanForm && scanSubmit && scanLoading) {
+  const scanCancel = document.querySelector("[data-scan-cancel]");
+  if (scanForm && scanSubmit && scanLoading && scanCancel) {
+    let scanBusy = false;
+    const setScanBusy = function (busy) {
+      scanBusy = busy;
+      scanLoading.hidden = !busy;
+      scanCancel.hidden = !busy;
+      scanSubmit.disabled = busy;
+    };
+    // Abandon a read in flight: stop the navigation and put the form back so it
+    // can be tried again. The browser's own Stop leaves the page in place with
+    // the button still disabled and fires no event to notice it, so recovery has
+    // to be something the user can ask for.
+    const cancelScan = function () {
+      window.stop();
+      setScanBusy(false);
+      scanSubmit.focus();
+    };
+    // A read takes a moment, so show the busy state and disable the button as
+    // soon as the form is submitted. The button carries no data, so disabling it
+    // drops nothing from the upload (unlike a select, which is why the analytics
+    // year form leaves its control enabled).
     scanForm.addEventListener("submit", function () {
-      // A read takes a moment, so show the busy state and disable the button as
-      // soon as the form is submitted. The button carries no data, so disabling
-      // it drops nothing from the upload (unlike a select, which is why the
-      // analytics year form leaves its control enabled).
-      scanLoading.hidden = false;
-      scanSubmit.disabled = true;
+      setScanBusy(true);
+    });
+    scanCancel.addEventListener("click", cancelScan);
+    window.addEventListener("keydown", function (event) {
+      if (scanBusy && event.key === "Escape") cancelScan();
     });
     // A failed read renders the scan page afresh, and a back navigation may
-    // restore it from bfcache; either way the button must be usable again so
-    // the user can retry. Clearing on every show covers both.
+    // restore it from bfcache; either way the button must be usable again so the
+    // user can retry. Clearing on every show covers both.
     window.addEventListener("pageshow", function () {
-      scanLoading.hidden = true;
-      scanSubmit.disabled = false;
+      setScanBusy(false);
     });
   }
 </script>
