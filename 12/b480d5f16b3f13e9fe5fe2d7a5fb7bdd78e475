@@ -1,0 +1,27 @@
+test/scan.test.ts
+  s_86d2a6ba1549b6::t_6980819950f160 52-53,64,68,74,82-84,90,95,97-98,103,106-108,112
+  s_86d2a6ba1549b6::t_d65e789332b61a 192-194,196-197,203,208,211-232,238
+public/styles.css
+  s_86d2a6ba1549b6::t_108f4092908cd4 530-533
+src/views-compiled.ts
+  s_86d2a6ba1549b6::t_e041648ccf4b34 1536,1538
+src/views/scan.ejs
+  s_86d2a6ba1549b6::t_710de722e4a99f 44-65,67-71,74-75,77
+  s_86d2a6ba1549b6::t_2c5677cd96db4a 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "12b480d5f16b3f13e9fe5fe2d7a5fb7bdd78e475",
+  "prompts": {},
+  "sessions": {
+    "s_86d2a6ba1549b6": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd9d04df5ffeagqZtmvaNkjD1w",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
