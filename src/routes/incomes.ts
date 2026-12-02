@@ -107,7 +107,7 @@ async function pageLocals(
 	return {
 		title: "Salary",
 		authenticated: true,
-		active: "incomes",
+		active: "settings",
 		csrfToken,
 		bothUsers: users.map((u) => ({ id: u.id, name: u.name })),
 		// Each user's entries newest first, with a date label and HKD display.

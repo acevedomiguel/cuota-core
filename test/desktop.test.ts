@@ -18,11 +18,25 @@ describe("desktop layout hooks", () => {
 			expect(html).toContain('class="bottombar"');
 			const sidebar = html.split('class="sidebar"')[1]?.split("</nav>")[0] ?? "";
 			expect(sidebar).toContain('class="brand wordmark" href="/"');
-			for (const href of ["/add", "/analytics", "/incomes", "/opening-balance", "/settings", "/about"]) {
+			for (const href of ["/add", "/analytics", "/settings", "/about"]) {
 				expect(sidebar).toContain(`href="${href}"`);
 			}
+			// Salary and Opening moved into Settings; they must not be top-level.
+			expect(sidebar).not.toContain('href="/incomes"');
+			expect(sidebar).not.toContain('href="/opening-balance"');
 			expect(sidebar).not.toContain(">Home</a>");
 		}
+	});
+
+	it("removes Salary and Opening from the mobile bottom bar", async () => {
+		const html = await getPage(session, "/");
+		const bottombar = html.split('class="bottombar"')[1]?.split("</nav>")[0] ?? "";
+
+		for (const href of ["/add", "/analytics", "/settings"]) {
+			expect(bottombar).toContain(`href="${href}"`);
+		}
+		expect(bottombar).not.toContain('href="/incomes"');
+		expect(bottombar).not.toContain('href="/opening-balance"');
 	});
 
 	it("orders the sidebar brand, menu, then theme toggle in DOM order", async () => {
@@ -34,9 +48,9 @@ describe("desktop layout hooks", () => {
 		expect(brand).toBeGreaterThan(-1);
 		expect(listEnd).toBeGreaterThan(brand);
 		expect(toggle).toBeGreaterThan(listEnd);
-		// The six destinations stay inside the list, after the brand and before
+		// The four destinations stay inside the list, after the brand and before
 		// the toggle.
-		for (const href of ["/add", "/analytics", "/incomes", "/opening-balance", "/settings", "/about"]) {
+		for (const href of ["/add", "/analytics", "/settings", "/about"]) {
 			expect(sidebar.indexOf(`href="${href}"`)).toBeGreaterThan(brand);
 			expect(sidebar.indexOf(`href="${href}"`)).toBeLessThan(listEnd);
 		}

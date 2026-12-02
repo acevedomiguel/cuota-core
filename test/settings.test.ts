@@ -69,6 +69,16 @@ describe("settings page", () => {
 		expect(html).toContain("Never used");
 	});
 
+	it("links to Salary and Opening balance from Settings", async () => {
+		const session = await signUpAndLogIn(MIKE, "twelve-chars-ok", "Mike");
+
+		const html = await getPage(session, "/settings");
+
+		expect(html).toContain(">Salary<");
+		expect(html).toContain('href="/incomes"');
+		expect(html).toContain('href="/opening-balance"');
+	});
+
 	it("never shows the other user's passkeys", async () => {
 		const session = await signUpAndLogIn(MIKE, "twelve-chars-ok", "Mike");
 		await signUpAndLogIn(RICHEL, "twelve-chars-ok", "Richel");
