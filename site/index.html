@@ -48,8 +48,8 @@
         <a class="button button-primary" href="#quickstart">Run it locally</a>
         <a class="button button-secondary" href="https://github.com/acevedomiguel/cuota-core">View on GitHub</a>
       </p>
-      <p class="hero-note">One container, SQLite by default, PostgreSQL optional. No accounts, no
-      telemetry, no third-party services — the data stays on your machine.</p>
+      <p class="hero-note">One container, SQLite by default, PostgreSQL optional. No sign-up with a
+      third-party service, no telemetry — the data stays on your machine.</p>
     </div>
   </section>
 
@@ -100,9 +100,9 @@
           is frozen when the expense is recorded; history is never recomputed from a later change.</p>
         </li>
         <li>
-          <h3>A salary timeline</h3>
-          <p>Record each raise or pay cut with the date it took effect. Cuota uses the income as of
-          the expense's own date, so back-dated entries still split correctly.</p>
+          <h3>Salary changes over time</h3>
+          <p>Record a raise or pay cut when it happens. The split in force when an expense is
+          recorded is frozen with it, so a later change never rewrites the past.</p>
         </li>
         <li>
           <h3>Two people, one household</h3>
@@ -112,12 +112,12 @@
         <li>
           <h3>Expenses and categories</h3>
           <p>Add an expense with an amount, a description, who paid and the date. Group spending by
-          category and see where the month went.</p>
+          category and see where the money went.</p>
         </li>
         <li>
           <h3>Analytics and CSV export</h3>
-          <p>A running balance and per-category breakdown over any date range, and a one-click CSV
-          export of the ledger for your own spreadsheets.</p>
+          <p>A running balance and a by-category breakdown for the calendar year, plus a one-click
+          CSV export of the ledger over any date range.</p>
         </li>
         <li>
           <h3>Optional invoice scanning</h3>
@@ -144,16 +144,18 @@
       <ol class="steps">
         <li>
           <h3>Record both incomes</h3>
-          <p>Add each person's salary, and any later change with its effective date.</p>
+          <p>Add each person's salary. Record a later raise or pay cut when it happens; it applies
+          to expenses recorded from then on.</p>
         </li>
         <li>
           <h3>Add expenses as they happen</h3>
-          <p>Amount, description, who paid, and the date. The payer and the date are all Cuota needs.</p>
+          <p>Amount, description, who paid, and the date. Add it when you spend it, so the split is
+          the one in force at that moment.</p>
         </li>
         <li>
           <h3>Cuota does the arithmetic</h3>
-          <p>For each expense it looks up the incomes in force on that date, splits the amount in
-          proportion, and keeps a running balance of who owes whom.</p>
+          <p>Each expense is split in proportion to the incomes in force when it was recorded, and
+          that split is frozen; Cuota keeps a running balance of who owes whom.</p>
         </li>
       </ol>
     </div>
