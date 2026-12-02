@@ -403,6 +403,15 @@ form { display: grid; gap: 1rem; }
   color: var(--ink);
 }
 
+/* iOS Safari's native date control carries an intrinsic min-content width that
+   is wider than the phone column, so it grows its grid track and escapes the
+   field on the Add form and the analytics export. Resetting the floor lets it
+   shrink to the column at every width. */
+input[type="date"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .field input:focus-visible,
 .field select:focus-visible,
 button:focus-visible,
@@ -597,6 +606,15 @@ a:focus-visible {
 .stat .k { font-size: 0.8125rem; color: var(--ink-2); font-weight: 550; }
 .stat .v { font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
+/* The home sections are separate blocks: hero, side column and Recent. At every
+   width they stack with the same 1rem gap the rest of the app uses, so a card's
+   shadow never paints over the next section's card. Only the desktop column
+   template lives in the 64rem block below. */
+.dash-grid { display: grid; gap: 1rem; align-content: start; }
+.dash-hero { display: grid; gap: 1rem; align-content: start; }
+.dash-side { display: grid; gap: 1rem; align-content: start; }
+.dash-full { display: grid; gap: 1rem; align-content: start; }
+
 /* ---------- analytics ---------- */
 
 .analytics-total { display: grid; gap: 0.5rem; align-content: start; }
@@ -605,6 +623,12 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+}
+
+/* Same stacking gap as the home sections; the two-column areas are desktop. */
+.analytics-grid {
+  display: grid;
+  gap: 1rem;
 }
 
 /* compact year picker, not the full-width form field */
@@ -887,22 +911,18 @@ a:focus-visible {
 	.topbar .wordmark { visibility: hidden; }
 
 	.dash-grid {
-		display: grid;
-		gap: 1rem;
 		grid-template-columns: 3fr 2fr;
 		grid-template-areas:
 			"hero side"
 			"full full";
 		align-items: start;
 	}
-	.dash-hero { grid-area: hero; display: grid; gap: 1rem; align-content: start; }
-	.dash-side { grid-area: side; display: grid; gap: 1rem; align-content: start; }
-	.dash-full { grid-area: full; display: grid; gap: 1rem; align-content: start; }
+	.dash-hero { grid-area: hero; }
+	.dash-side { grid-area: side; }
+	.dash-full { grid-area: full; }
 	.dash-side .stat-row { grid-template-columns: 1fr; }
 
 	.analytics-grid {
-		display: grid;
-		gap: 1rem;
 		grid-template-columns: 3fr 2fr;
 		grid-template-areas:
 			"trend trend"

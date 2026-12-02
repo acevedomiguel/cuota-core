@@ -23,6 +23,12 @@ function ruleBody(selector: string): string {
 	return styles.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
 }
 
+/** Index of the first rule whose selector matches exactly. */
+function firstRuleIndex(selector: string): number {
+	const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	return styles.search(new RegExp(`${escaped}\\s*\\{`));
+}
+
 /** The body of an `@media <query>` block, matched with balanced braces. */
 function mediaBlock(query: string): string {
 	const start = styles.indexOf(`@media ${query}`);
@@ -133,5 +139,47 @@ describe("responsive layout contracts", () => {
 		// Equal width and height, at least the 44px coarse-pointer target.
 		expect(body).toMatch(/inline-size:\s*2\.75rem/);
 		expect(body).toMatch(/block-size:\s*2\.75rem/);
+	});
+});
+
+describe("mobile layout integrity (MIL-232, MIL-233)", () => {
+	it("resets the intrinsic width of native date inputs (MIL-232)", () => {
+		// iOS Safari's date control keeps a min-content width wider than the
+		// phone column; without this reset it escapes the form column. Asserted
+		// on the shared rule, so it covers the Add form and the analytics export.
+		const body = ruleBody('input[type="date"]');
+		expect(body).not.toBe("");
+		expect(body).toMatch(/min-inline-size:\s*0/);
+	});
+
+	it("gives the dashboard regions a base grid and gap below the desktop breakpoint (MIL-233)", () => {
+		const desktop = styles.indexOf("@media (min-width: 64rem)");
+		expect(desktop).toBeGreaterThan(-1);
+		for (const selector of [".dash-grid", ".dash-hero", ".dash-side", ".dash-full"]) {
+			const body = ruleBody(selector);
+			expect(body, selector).toMatch(/display:\s*grid/);
+			expect(body, selector).toMatch(/gap:\s*1rem/);
+			expect(body, selector).toMatch(/align-content:\s*start/);
+			expect(firstRuleIndex(selector), `${selector} must be defined outside the desktop block`).toBeLessThan(desktop);
+		}
+	});
+
+	it("gives the analytics grid a base grid and gap below the desktop breakpoint (MIL-233)", () => {
+		const desktop = styles.indexOf("@media (min-width: 64rem)");
+		const body = ruleBody(".analytics-grid");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/display:\s*grid/);
+		expect(body).toMatch(/gap:\s*1rem/);
+		expect(firstRuleIndex(".analytics-grid")).toBeLessThan(desktop);
+	});
+
+	it("keeps the desktop column templates and grid areas in the 64rem block", () => {
+		const desktop = mediaBlock("(min-width: 64rem)");
+		expect(desktop).toMatch(/grid-template-areas/);
+		expect(desktop).toMatch(/grid-template-columns:\s*3fr 2fr/);
+		expect(desktop).toMatch(/grid-area:\s*hero/);
+		expect(desktop).toMatch(/grid-area:\s*side/);
+		expect(desktop).toMatch(/grid-area:\s*full/);
+		expect(desktop).toMatch(/grid-area:\s*trend/);
 	});
 });
