@@ -53,7 +53,7 @@ describe("incomes", () => {
 		expect(await incomeAsOf(db(), mike, "2000-01-01T00:00:00.000Z")).toBe(0);
 	});
 
-	// The regression MIL-148 is about: an expense and a salary change written
+	// The regression this pins: an expense and a salary change written
 	// back-to-back used to be able to share a millisecond, which let the new
 	// salary retroactively re-split the expense. The strict clock makes the
 	// real-clock path deterministic, so no createdAt seam is needed here.
