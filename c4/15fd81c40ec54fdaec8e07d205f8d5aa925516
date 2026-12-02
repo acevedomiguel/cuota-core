@@ -1,0 +1,19 @@
+.github/workflows/preview.yml
+  s_754b8d9dd8c257::t_16f59610f87502 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c415fd81c40ec54fdaec8e07d205f8d5aa925516",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
