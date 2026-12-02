@@ -104,6 +104,18 @@ describe("about navigation", () => {
 		expect(sidebar).not.toContain('href="/about" class="active"');
 	});
 
+	it("marks Settings as current on the Salary and Opening balance pages", async () => {
+		for (const path of ["/incomes", "/opening-balance"]) {
+			const html = await getPage(session, path);
+			const sidebar = sidebarOf(html);
+			expect(sidebar, path).toContain('href="/settings"');
+			expect(sidebar, path).toContain('aria-current="page"');
+			// Exactly one page claims to be current in the sidebar. (The bottom
+			// bar repeats it for Settings, which is also a pill destination.)
+			expect(sidebar.match(/aria-current="page"/g) ?? [], path).toHaveLength(1);
+		}
+	});
+
 	it("links to About Cuota from Settings", async () => {
 		const html = await getPage(session, "/settings");
 		expect(html).toMatch(/<a href="\/about"[^>]*>About Cuota<\/a>/);

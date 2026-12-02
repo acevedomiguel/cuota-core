@@ -99,15 +99,11 @@ describe("responsive layout contracts", () => {
 		expect(narrow).toMatch(/white-space:\s*nowrap/);
 	});
 
-	it("switches the pill to a two-row grid on the narrowest phones", () => {
-		// Seven destinations cannot share one row at 320px without clipping or
-		// hiding something, so the pill becomes a four-column grid instead.
-		const narrowest = mediaBlock("(max-width: 23rem)");
-		expect(narrowest).not.toBe("");
-		expect(narrowest).toMatch(/\.bottombar \.pill\s*\{[^}]*display:\s*grid/);
-		expect(narrowest).toMatch(/grid-template-columns:\s*repeat\(4,/);
-		expect(narrowest).not.toMatch(/display:\s*none/);
-		expect(narrowest).not.toMatch(/overflow(-x)?:\s*(hidden|clip)/);
+	it("keeps the pill destinations on one row, hiding nothing", () => {
+		// With four destinations the pill fits one row at every supported width,
+		// so there is no narrowest-screen grid override.
+		expect(mediaBlock("(max-width: 23rem)")).toBe("");
+		expect(styles).not.toMatch(/grid-template-columns:\s*repeat\(4,/);
 	});
 
 	it("keeps the fab and the coarse-pointer target size intact", () => {
