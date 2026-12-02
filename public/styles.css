@@ -532,6 +532,9 @@ a:focus-visible {
 
 .btn svg { flex: none; }
 
+/* Primary and secondary actions of equal prominence, stacked with a tight gap. */
+.form-actions { display: grid; gap: 0.5rem; }
+
 .notice {
   padding: 0.875rem 1rem;
   border-radius: var(--radius-s);
