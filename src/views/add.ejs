@@ -14,8 +14,6 @@
     <p class="notice ok" role="status"><%= notice %></p>
   <% } %>
 
-  <p class="hint">Got a receipt? <a href="/scan">Scan a photo</a> and the amount is filled in for you.</p>
-
   <form action="/add" method="post" novalidate>
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
@@ -83,7 +81,11 @@
       </div>
       <p class="hint">Split at the income ratio in force now. This stays with this expense.</p>
 
-      <button class="btn" type="submit">Save expense</button>
+      <div class="form-actions">
+        <button class="btn" type="submit">Save expense</button>
+        <a class="btn secondary" href="/scan">Scan ticket</a>
+      </div>
+      <p class="hint">Got a ticket? Scan a photo and the amount is filled in for you.</p>
     </div>
     </div>
   </form>

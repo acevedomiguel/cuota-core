@@ -497,7 +497,7 @@ about = __locals.about,
     ; __append(escapeFn( notice ))
     ; __append("</p>\n  ")
     ;  } 
-    ; __append("\n\n  <p class=\"hint\">Got a receipt? <a href=\"/scan\">Scan a photo</a> and the amount is filled in for you.</p>\n\n  <form action=\"/add\" method=\"post\" novalidate>\n    <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append("\n\n  <form action=\"/add\" method=\"post\" novalidate>\n    <input type=\"hidden\" name=\"_csrf\" value=\"")
     ; __append(escapeFn( csrfToken ))
     ; __append("\">\n\n    <div class=\"form-grid\">\n    <div class=\"form-fields\">\n      <div class=\"field\">\n        <label for=\"amount\">Amount</label>\n        <input class=\"amount-input\" id=\"amount\" name=\"amount\" type=\"text\" inputmode=\"decimal\"\n               placeholder=\"0.00\" value=\"")
     ; __append(escapeFn( values.amount ))
@@ -585,7 +585,7 @@ about = __locals.about,
     ; __append(escapeFn( pct[1] ))
     ; __append("</span></span>\n          <span class=\"val\" data-share-b>")
     ; __append(escapeFn( preview.b ))
-    ; __append("</span>\n        </div>\n      </div>\n      <p class=\"hint\">Split at the income ratio in force now. This stays with this expense.</p>\n\n      <button class=\"btn\" type=\"submit\">Save expense</button>\n    </div>\n    </div>\n  </form>\n\n</main>\n\n")
+    ; __append("</span>\n        </div>\n      </div>\n      <p class=\"hint\">Split at the income ratio in force now. This stays with this expense.</p>\n\n      <div class=\"form-actions\">\n        <button class=\"btn\" type=\"submit\">Save expense</button>\n        <a class=\"btn secondary\" href=\"/scan\">Scan ticket</a>\n      </div>\n      <p class=\"hint\">Got a ticket? Scan a photo and the amount is filled in for you.</p>\n    </div>\n    </div>\n  </form>\n\n</main>\n\n")
     ; __append( include("_nav", { active: active }) )
     ; __append("\n<script type=\"module\">\n  const preview = document.querySelector(\".preview\");\n  const amount = document.querySelector(\"#amount\");\n  if (preview && amount) {\n    const ratioA = Number(preview.dataset.ratioA);\n    const lowerIsA = preview.dataset.lower === \"a\";\n    const shareA = preview.querySelector(\"[data-share-a]\");\n    const shareB = preview.querySelector(\"[data-share-b]\");\n    const hkd = (cents) => \"HK$ \" + Math.floor(cents / 100).toLocaleString(\"en-US\") + \".\" + String(cents % 100).padStart(2, \"0\");\n    const draw = () => {\n      const match = /^(\\d+)(?:\\.(\\d{1,2}))?$/.exec(amount.value.trim());\n      const cents = match ? Number(match[1]) * 100 + Number((match[2] || \"\").padEnd(2, \"0\")) : 0;\n      let a = Math.floor(cents * ratioA);\n      const leftover = cents - a - Math.floor(cents - cents * ratioA);\n      if (leftover > 0 && lowerIsA) a += leftover;\n      shareA.textContent = hkd(cents ? a : 0);\n      shareB.textContent = hkd(cents ? cents - a : 0);\n    };\n    amount.addEventListener(\"input\", draw);\n    draw();\n  }\n</script>\n")
     ; __append( include("_foot", { theme: true }) )

@@ -147,6 +147,10 @@ describe("the add form", () => {
 		const html = await getPage(session, "/add");
 		expect(html).not.toContain('name="photo"');
 		expect(html).toContain('href="/scan"');
+		// Scanning is a first-class action, as prominent as saving.
+		expect(html).toContain('class="btn secondary" href="/scan">Scan ticket</a>');
+		// The old terse hint above the form is gone.
+		expect(html).not.toContain("Got a receipt");
 
 		const id = await addExpense(session, "Typed in by hand");
 		expect(await receiptCount(id)).toBe(0);
