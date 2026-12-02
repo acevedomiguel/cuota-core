@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuota — shared expenses split by income</title>
+<meta name="description" content="Cuota is a self-hosted app for two people sharing expenses. Each expense is split in proportion to your two incomes at the moment it was recorded, so a later raise never rewrites history.">
+<link rel="canonical" href="https://acevedomiguel.github.io/cuota-core/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuota — shared expenses split by income">
+<meta property="og:description" content="A self-hosted app that splits shared expenses in proportion to each person's income, frozen at the moment each expense is recorded.">
+<meta property="og:url" content="https://acevedomiguel.github.io/cuota-core/">
+<meta property="og:image" content="https://acevedomiguel.github.io/cuota-core/assets/images/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self'; worker-src 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="wordmark" href="#top"><img class="wordmark-mark" src="favicon.svg" alt="" width="24" height="24">cuota</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#quickstart">Quickstart</a></li>
+      <li><a href="#deploy">Deploy</a></li>
+      <li><a href="https://github.com/acevedomiguel/cuota-core">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Shared expenses, split by <span class="accent">income</span>.</h1>
+      <p class="lede">Cuota is a small self-hosted app for two people. Each shared expense is split in
+      proportion to your two incomes as they stood when the expense was recorded — so a later raise
+      or pay cut changes the next split, and never rewrites the past.</p>
+      <p class="hero-actions">
+        <a class="button button-primary" href="#quickstart">Run it locally</a>
+        <a class="button button-secondary" href="https://github.com/acevedomiguel/cuota-core">View on GitHub</a>
+      </p>
+      <p class="hero-note">One container, SQLite by default, PostgreSQL optional. No accounts, no
+      telemetry, no third-party services — the data stays on your machine.</p>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <h2 id="screenshots-title">What it looks like</h2>
+      <div class="shots shots-wide">
+        <figure class="figure">
+          <picture>
+            <source srcset="assets/images/dashboard.avif" type="image/avif">
+            <source srcset="assets/images/dashboard.webp" type="image/webp">
+            <img src="assets/images/dashboard.png" width="1280" height="800"
+                 alt="The Cuota dashboard: a running balance showing who owes whom, the current income-proportional split, and the most recent expenses.">
+          </picture>
+          <figcaption class="figcaption">The dashboard — running balance, the current split, and recent expenses. Synthetic example data.</figcaption>
+        </figure>
+        <div class="shots shots-two">
+          <figure class="figure">
+            <picture>
+              <source srcset="assets/images/analytics.avif" type="image/avif">
+              <source srcset="assets/images/analytics.webp" type="image/webp">
+              <img src="assets/images/analytics.png" width="1280" height="800"
+                   alt="The Cuota analytics page: spending by category over a chosen date range, with each person's share.">
+            </picture>
+            <figcaption class="figcaption">Analytics — spending by category over a date range. Synthetic example data.</figcaption>
+          </figure>
+          <figure class="figure">
+            <picture>
+              <source srcset="assets/images/mobile.avif" type="image/avif">
+              <source srcset="assets/images/mobile.webp" type="image/webp">
+              <img src="assets/images/mobile.png" width="420" height="840"
+                   alt="Cuota on a phone: the dashboard stacked into a single column.">
+            </picture>
+            <figcaption class="figcaption">The same dashboard on a phone. Synthetic example data.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">Features</h2>
+      <ul class="feature-grid">
+        <li>
+          <h3>Income-proportional splits</h3>
+          <p>Each expense is divided in proportion to the two incomes in force on its date. A split
+          is frozen when the expense is recorded; history is never recomputed from a later change.</p>
+        </li>
+        <li>
+          <h3>A salary timeline</h3>
+          <p>Record each raise or pay cut with the date it took effect. Cuota uses the income as of
+          the expense's own date, so back-dated entries still split correctly.</p>
+        </li>
+        <li>
+          <h3>Two people, one household</h3>
+          <p>Cuota is built for a couple: at most two accounts, each with a name, a salary history
+          and a running balance against the other.</p>
+        </li>
+        <li>
+          <h3>Expenses and categories</h3>
+          <p>Add an expense with an amount, a description, who paid and the date. Group spending by
+          category and see where the month went.</p>
+        </li>
+        <li>
+          <h3>Analytics and CSV export</h3>
+          <p>A running balance and per-category breakdown over any date range, and a one-click CSV
+          export of the ledger for your own spreadsheets.</p>
+        </li>
+        <li>
+          <h3>Optional invoice scanning</h3>
+          <p>Bring your own DeepSeek key to read a receipt photo and prefill an expense. Scanning
+          reads the image in memory; nothing is stored.</p>
+        </li>
+        <li>
+          <h3>Passkeys or passwords</h3>
+          <p>Sign in with a passkey or a password. There is no email sending, so a forgotten
+          password is reset from the host with <code>npm run reset-password</code>.</p>
+        </li>
+        <li>
+          <h3>SQLite or PostgreSQL</h3>
+          <p>The same build runs against a SQLite file with no database service, or against
+          PostgreSQL for a longer-lived deployment.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How a split works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Record both incomes</h3>
+          <p>Add each person's salary, and any later change with its effective date.</p>
+        </li>
+        <li>
+          <h3>Add expenses as they happen</h3>
+          <p>Amount, description, who paid, and the date. The payer and the date are all Cuota needs.</p>
+        </li>
+        <li>
+          <h3>Cuota does the arithmetic</h3>
+          <p>For each expense it looks up the incomes in force on that date, splits the amount in
+          proportion, and keeps a running balance of who owes whom.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="quickstart" aria-labelledby="quickstart-title">
+    <div class="wrap">
+      <h2 id="quickstart-title">Quickstart</h2>
+      <p>Requires Node.js 24 or newer. Migrations run at startup; a fresh instance sends you to
+      <code>/setup</code> to create the first account.</p>
+      <div class="code-block">
+        <button class="copy-button" type="button" data-copy-target="quickstart-code">copy</button>
+        <pre tabindex="0" aria-label="Quickstart commands"><code id="quickstart-code">npm ci
+npm run build:server
+DATABASE_URL=file:./data/cuota.db ALLOWED_EMAILS=you@example.com npm start
+# http://localhost:3000, health at /healthz</code></pre>
+      </div>
+      <p><a href="https://github.com/acevedomiguel/cuota-core#quickstart">Full quickstart in the README</a></p>
+    </div>
+  </section>
+
+  <section id="deploy" aria-labelledby="deploy-title">
+    <div class="wrap">
+      <h2 id="deploy-title">Deploy to a host</h2>
+      <p>The image runs as an unprivileged user and defaults to SQLite, so it needs no database
+      service. Set <code>SETUP_TOKEN</code> before exposing a fresh instance to the internet.</p>
+      <div class="code-block">
+        <button class="copy-button" type="button" data-copy-target="deploy-code">copy</button>
+        <pre tabindex="0" aria-label="Deployment commands"><code id="deploy-code">cp .env.example .env         # set ALLOWED_EMAILS and SETUP_TOKEN
+docker compose --profile bundled up --build</code></pre>
+      </div>
+      <p><a href="https://github.com/acevedomiguel/cuota-core#deploy-to-a-host">Deployment guide, including the no-Compose path, in the README</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>cuota</strong> ·
+      <a href="https://github.com/acevedomiguel/cuota-core">GitHub</a> ·
+      <a href="https://github.com/acevedomiguel/cuota-core/blob/main/LICENSE">MIT license</a>
+    </p>
+    <p>An independent open-source project. Built for one household; self-hosted by design.</p>
+  </div>
+</footer>
+
+</body>
+</html>
