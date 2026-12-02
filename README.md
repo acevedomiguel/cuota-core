@@ -154,12 +154,9 @@ migrations/  SQLite schema; migrations/postgres/ mirrors it
 test/        unit and integration tests, plain Node, no network
 ```
 
-## Vendoring and release policy
+## Releases
 
-The subtree tracks the public repository's `main`, which is what `npm run
-update:core` pulls. Releases are tagged (`v1.2.0`, `v1.2.1`, …) so any pulled
-state can be named; when the vendored `vendor/cuota-core/package.json` version
-matters to a reader, check it rather than assuming the tag.
+Tags are cut as `v1.2.0`, `v1.2.1`, and so on, so any state can be named.
 
 ## Databases
 
