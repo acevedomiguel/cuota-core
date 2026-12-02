@@ -8,7 +8,7 @@ import { formatPercentage, parsePercentageToBps } from "../src/routes/incomes.js
 import { initDb } from "./helpers.js";
 
 /**
- * MIL-34: a couple may split by the salary ratio (the default) or by a fixed
+ * A couple may split by the salary ratio (the default) or by a fixed
  * percentage. Both are timelines: a change never rewrites an expense already
  * recorded. These tests drive the ledger directly, so they pin the arithmetic
  * without a browser.

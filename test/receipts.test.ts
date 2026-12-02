@@ -20,9 +20,8 @@ import {
 import { getPage, initDb, postForm, refreshCsrf, signUpAndLogIn, type FormSession } from "./helpers.js";
 
 /**
- * The receipt-storage module. MIL-156 left it without a writer — the add form no
- * longer takes a photo — so these tests drive `saveReceipt` directly. The
- * storage itself is retired in MIL-185.
+ * The receipt-storage module. The add form no longer takes a photo, so nothing
+ * writes a receipt any more; these tests drive `saveReceipt` directly.
  */
 
 const db = () => env.DB;

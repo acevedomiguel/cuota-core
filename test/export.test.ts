@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { initDb, postForm, signUpAndLogIn, type FormSession } from "./helpers.js";
 
 /**
- * MIL-30: the ledger downloads as a CSV over a date range, filtered on the
+ * The ledger downloads as a CSV over a date range, filtered on the
  * expense's own date, escaped, and safe to open in a spreadsheet.
  */
 

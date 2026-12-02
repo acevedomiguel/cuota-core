@@ -4,7 +4,7 @@ import { userCount } from "../src/setup.js";
 import { initDb, postForm, startSession, signUpAndLogIn } from "./helpers.js";
 
 /**
- * MIL-33: Cuota is one couple, so at most two accounts may exist. The limit is
+ * Cuota is one couple, so at most two accounts may exist. The limit is
  * enforced by the server (the database decides, in the insert), not only by
  * hiding the signup page. This file gets its own empty database, and the
  * harness allowlist admits a third email so the refusal is exercised.
