@@ -31,9 +31,10 @@ const app = createCuotaApp({
 The result is a Hono app: `app.request(request)` in a test, `app.fetch` on a
 serverless runtime, or `serve(app.fetch)` behind a Node server.
 
-## Running it
+## Quickstart
 
-Node, with a SQLite file:
+Run the app locally with SQLite — no database service needed. Node.js 24 or
+newer (see `.nvmrc`).
 
 ```sh
 npm ci
@@ -43,25 +44,9 @@ DATABASE_URL=file:./data/cuota.db ALLOWED_EMAILS=you@example.com npm start
 ```
 
 Migrations are applied at startup, before the server listens, and rerunning is
-a no-op.
-
-Docker, with its own PostgreSQL:
-
-```sh
-cp .env.example .env         # set ALLOWED_EMAILS at minimum
-docker compose --profile bundled up --build
-```
-
-Docker, against a database you already run: put `postgres://…` in
-`DATABASE_URL` in `.env`, then
-
-```sh
-docker compose --profile external up --build
-```
-
-The image runs as the unprivileged `node` user and defaults to SQLite at
-`file:./data/cuota.db`, so it also works with no database service at all. Every
-variable is documented in `.env.example`.
+a no-op. A fresh instance has no accounts, so the first page is `/setup` until
+you create the first one — see [First run](#first-run). To run it in Docker or
+on a host of your own, see [Deploy to a host](#deploy-to-a-host).
 
 ### Smoke test
 
@@ -86,6 +71,40 @@ shell history or a process list. Pipe it in non-interactively:
 ```sh
 printf 'a-long-new-password' | npm run reset-password -- you@example.com
 ```
+
+## Deploy to a host
+
+The image runs as the unprivileged `node` user and defaults to SQLite at
+`file:./data/cuota.db`, so it works with no database service at all. Every
+variable is documented in `.env.example`. Set `SETUP_TOKEN` in `.env` before
+exposing an instance to the internet.
+
+Docker with its own PostgreSQL (the `bundled` profile):
+
+```sh
+cp .env.example .env         # set ALLOWED_EMAILS at minimum
+docker compose --profile bundled up --build
+```
+
+Docker against a database you already run (the `external` profile): put
+`postgres://…` in `DATABASE_URL` in `.env`, then
+
+```sh
+docker compose --profile external up --build
+```
+
+Without Compose:
+
+```sh
+docker build -t cuota-core .
+docker run -d --name cuota-core -p 3000:3000 -v cuota-app-data:/app/data cuota-core
+```
+
+The Compose volume `cuota-app-data` is mounted at `/app/data` and holds the
+database file and receipt photos; back it up by snapshotting the volume.
+`GET /healthz` is the health endpoint, and it is what the image's `HEALTHCHECK`
+polls. TLS and a reverse proxy are up to the operator: terminate HTTPS in front
+of the container.
 
 ## First run
 
@@ -183,7 +202,7 @@ TEST_DATABASE_URL=postgres://cuota:cuota@localhost:55432/cuota_test npm test
   `receiptRetentionDays` on `createCuotaApp` sets how long a photo stays linked:
   past that window the home list stops offering it and the row is swept on the
   next view, while the store's own rule (a bucket lifecycle, say) expires the
-  bytes. The storage is retired in MIL-185.
+  bytes.
 - `AppConfig` — allowlist, passkey relying party, optional invoice reading,
   version, and the optional about-page contact block.
 
