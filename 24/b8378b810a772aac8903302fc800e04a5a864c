@@ -1,0 +1,20 @@
+site/index.html
+  s_754b8d9dd8c257::t_cff8647a6b571b 51-52,103-105,115,147-148,152-153,157-158
+  s_754b8d9dd8c257::t_be3313fffc4822 119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "24b8378b810a772aac8903302fc800e04a5a864c",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
