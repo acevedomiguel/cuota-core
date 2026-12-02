@@ -1,0 +1,29 @@
+README.md
+  s_754b8d9dd8c257::t_2fc4ed26bdbbcb 34,36-37,47-49,75-107
+  s_754b8d9dd8c257::t_a81fdd6b614ea5 205
+  s_ca06113dff9ce0::t_d3a198f2cdc4cb 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a7c972335035c57e41c7ff7538356609b87da7a3",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    },
+    "s_ca06113dff9ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5c69ba1c-7b92-4501-897f-51735dd4c1eb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
