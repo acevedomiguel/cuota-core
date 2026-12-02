@@ -3,6 +3,25 @@
   "version": "1.2.1",
   "description": "Runtime-neutral two-person shared expense app with income-proportional splits",
   "license": "MIT",
+  "author": "Miguel Acevedo",
+  "keywords": [
+    "expenses",
+    "shared-expenses",
+    "income-proportional",
+    "hono",
+    "sqlite",
+    "postgres",
+    "passkeys",
+    "self-hosted"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acevedomiguel/cuota-core.git"
+  },
+  "homepage": "https://github.com/acevedomiguel/cuota-core#readme",
+  "bugs": {
+    "url": "https://github.com/acevedomiguel/cuota-core/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"
