@@ -1,0 +1,39 @@
+site/index.html
+  s_754b8d9dd8c257::t_58c02b75608eda 1-168,170-184,186-205
+  s_754b8d9dd8c257::t_1da51499ab2ae7 169,185
+site/favicon.svg
+  s_754b8d9dd8c257::t_c0b23c15ffe5bb 1-5
+assets-src/README.md
+  s_754b8d9dd8c257::t_d978749efebb5e 1-14
+assets-src/social-preview.html
+  s_754b8d9dd8c257::t_b6784b528614dc 1-44
+site/README.md
+  s_754b8d9dd8c257::t_985dd5658e6c04 1-45
+site/sitemap.xml
+  s_754b8d9dd8c257::t_90e6810e30ed98 1-8
+site/assets/css/site.css
+  s_754b8d9dd8c257::t_db54dfdf75b496 1-13,15-30,32-148,151-255
+  s_754b8d9dd8c257::t_ee65c0735d8504 14,31,149-150
+site/assets/js/site.js
+  s_754b8d9dd8c257::t_ecefacc4bb47b1 1-22
+site/robots.txt
+  s_754b8d9dd8c257::t_b5e20d9c6916d8 1-4
+site/404.html
+  s_754b8d9dd8c257::t_05199afc6510b9 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "27d93b5dfc920e56fb04fe86c299e1880dfb3a66",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
