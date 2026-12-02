@@ -9,3 +9,6 @@ data/
 .DS_Store
 *.log
 *.tsbuildinfo
+lighthouse-report/
+playwright-report/
+test-results/
