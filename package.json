@@ -80,6 +80,13 @@
     "start": "node build/server/main.js",
     "reset-password": "node build/server/reset-password.js",
     "smoke": "node scripts/smoke.mjs",
+    "check:html": "html-validate \"site/**/*.html\"",
+    "check:links": "node tests/site/check-links.mjs",
+    "test:site": "playwright test",
+    "check:lighthouse": "node scripts/lighthouse-site.mjs",
+    "capture:screenshots": "node scripts/capture-app-screenshots.mjs",
+    "build:site-images": "node scripts/build-site-images.mjs",
+    "capture:social": "node scripts/capture-social-preview.mjs",
     "ci": "npm run typecheck && npm run build && npm run build:server && npm test"
   },
   "dependencies": {
@@ -89,10 +96,16 @@
     "pg": "^8.16.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
     "@types/ejs": "^3.1.5",
     "@types/node": "^24.10.1",
     "@types/pg": "^8.15.6",
+    "chrome-launcher": "1.2.3",
     "ejs": "^3.1.10",
+    "html-validate": "11.21.1",
+    "lighthouse": "13.6.0",
+    "sharp": "0.35.5",
     "typescript": "^5.9.3",
     "vitest": "^4.0.6"
   }

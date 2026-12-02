@@ -11,6 +11,11 @@ host supplies a database driver, a config, and a static asset handler, so the
 same build runs in a container against SQLite or PostgreSQL, or on a
 serverless runtime, without forking it.
 
+![The Cuota dashboard showing a running balance, the current income-proportional split, and recent expenses, on synthetic data](site/assets/images/dashboard.png)
+
+See the project page at <https://acevedomiguel.github.io/cuota-core/> for
+screenshots and an overview.
+
 ## Usage
 
 ```ts

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cuota social preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    background: #0f1b19;
+    color: #eafaf6;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 72px;
+  }
+  .eyebrow { color: #5eead4; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 22px; margin: 0 0 18px; }
+  h1 { font-size: 62px; line-height: 1.08; margin: 0 0 22px; letter-spacing: -0.02em; }
+  p { font-size: 26px; line-height: 1.45; color: #b9d6d0; margin: 0; max-width: 22ch; }
+  .panel { background: #13241f; border: 1px solid #22403a; border-radius: 22px; padding: 30px 34px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #22403a; font-size: 24px; }
+  .row:last-child { border-bottom: 0; }
+  .muted { color: #8fb3ac; }
+  .amount { color: #5eead4; font-variant-numeric: tabular-nums; }
+  .total { font-size: 30px; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="eyebrow">Cuota</p>
+    <h1>Shared expenses, split by income.</h1>
+    <p>A self-hosted app for two people. Every split is frozen when the expense is recorded.</p>
+  </div>
+  <div class="panel">
+    <div class="row"><span class="muted">Alex pays 62%</span><span class="amount">HK$6,200</span></div>
+    <div class="row"><span class="muted">Sam pays 38%</span><span class="amount">HK$3,800</span></div>
+    <div class="row total"><span>This month</span><span class="amount">HK$10,000</span></div>
+  </div>
+</body>
+</html>
