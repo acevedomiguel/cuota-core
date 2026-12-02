@@ -69,7 +69,7 @@ async function pageLocals(
 	return {
 		title: "Opening balance",
 		authenticated: true,
-		active: "opening",
+		active: "settings",
 		csrfToken,
 		viewer: { name: viewer.name },
 		other: other ? { name: other.name } : null,

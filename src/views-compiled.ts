@@ -255,8 +255,6 @@ about = __locals.about,
 const sidebarLinks = [
 	{ href: "/add", key: "add", label: "＋ Add" },
 	{ href: "/analytics", key: "analytics", label: "Analytics" },
-	{ href: "/incomes", key: "incomes", label: "Salary" },
-	{ href: "/opening-balance", key: "opening", label: "Opening" },
 	{ href: "/settings", key: "settings", label: "Settings" },
 	{ href: "/about", key: "about", label: "About" },
 ];
@@ -264,8 +262,6 @@ const pillLinks = [
 	{ href: "/", key: "home", label: "Home" },
 	{ href: "/analytics", key: "analytics", label: "Analytics" },
 	{ href: "/add", key: "add", label: "+", fab: true },
-	{ href: "/incomes", key: "incomes", label: "Salary" },
-	{ href: "/opening-balance", key: "opening", label: "Opening" },
 	{ href: "/settings", key: "settings", label: "Settings" },
 ];
 
@@ -1631,7 +1627,7 @@ about = __locals.about,
     ; __append(escapeFn( notice ))
     ; __append("</p>\n  ")
     ;  } 
-    ; __append("\n\n  <section class=\"card settings-card\" aria-labelledby=\"passkeys-title\">\n    <h2 id=\"passkeys-title\">Passkeys</h2>\n    <p class=\"hint\">Sign in with Touch&nbsp;ID or your device passcode. Your password always works too.</p>\n\n    ")
+    ; __append("\n\n  <section class=\"card settings-card\" aria-labelledby=\"salary-title\">\n    <h2 id=\"salary-title\">Salary</h2>\n    <p class=\"hint\">Record each person's salary, and any raise or pay cut. A change applies to expenses recorded from then on.</p>\n    <a href=\"/incomes\">Manage salaries</a>\n  </section>\n\n  <section class=\"card settings-card\" aria-labelledby=\"opening-title\">\n    <h2 id=\"opening-title\">Opening balance</h2>\n    <p class=\"hint\">Started tracking mid-way? Set the debt carried in so older amounts are counted.</p>\n    <a href=\"/opening-balance\">Set the opening balance</a>\n  </section>\n\n  <section class=\"card settings-card\" aria-labelledby=\"passkeys-title\">\n    <h2 id=\"passkeys-title\">Passkeys</h2>\n    <p class=\"hint\">Sign in with Touch&nbsp;ID or your device passcode. Your password always works too.</p>\n\n    ")
     ;  if (passkeys.length === 0) { 
     ; __append("\n      <p class=\"muted\">No passkeys yet.</p>\n    ")
     ;  } else { 

@@ -369,28 +369,12 @@ p, li { text-wrap: pretty; margin: 0; }
 }
 
 /* Narrow screens: keep every destination, the fab, and the 44px coarse-pointer
-   target, but tighten the pill. Seven destinations fit one row down to about
-   375px; below that the pill switches to a two-row grid (see the 23rem block). */
+   target, but tighten the pill. Four destinations plus the fab fit one row at
+   every supported width, so nothing is hidden or wrapped. */
 @media (max-width: 35rem) {
   .bottombar { padding-inline: 0.25rem; }
   .bottombar .pill { gap: 0.125rem; padding: 0.25rem; max-inline-size: 100%; }
   .bottombar a { padding: 0.625rem 0.5rem; font-size: 0.8125rem; white-space: nowrap; }
-}
-
-/* Seven destinations cannot share one row on the narrowest phones — seven 44px
-   targets plus the 52px fab exceed a 320px viewport — so below the width where
-   one row still fits, the pill becomes a tidy two-row grid of four columns
-   rather than clipping or hiding a destination. */
-@media (max-width: 23rem) {
-  .bottombar .pill {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.125rem;
-    inline-size: 100%;
-  }
-  .bottombar .fab { justify-self: center; }
-  .app { padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px)); }
-  html { scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ---------- forms ---------- */
