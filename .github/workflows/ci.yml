@@ -49,3 +49,62 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ci
+
+  quickstart:
+    name: Quickstart on Node 24
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build:server
+      - name: Start the server and wait for /healthz
+        run: |
+          mkdir -p data
+          DATABASE_URL=file:./data/ci.db ALLOWED_EMAILS=ci@example.com npm start &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/healthz >/dev/null; then
+              echo "healthy"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "the server did not become healthy" >&2
+          exit 1
+
+  docker:
+    name: Docker image and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: docker build -t cuota-core:ci .
+      - name: Run the image
+        run: |
+          docker run -d --name cuota-ci -p 3000:3000 \
+            -e ALLOWED_EMAILS=ci@example.com \
+            -e DATABASE_URL=file:./data/ci.db \
+            cuota-core:ci
+      - name: Wait for /healthz
+        run: |
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/healthz >/dev/null; then
+              echo "healthy"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "the container did not become healthy" >&2
+          docker logs cuota-ci
+          exit 1
+      - name: Smoke test against the container
+        run: BASE_URL=http://127.0.0.1:3000 SMOKE_EMAIL=ci@example.com npm run smoke
+      - name: Container logs
+        if: always()
+        run: docker logs cuota-ci
