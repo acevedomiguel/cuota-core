@@ -28,6 +28,17 @@ describe("desktop layout hooks", () => {
 		}
 	});
 
+	it("removes Salary and Opening from the mobile bottom bar", async () => {
+		const html = await getPage(session, "/");
+		const bottombar = html.split('class="bottombar"')[1]?.split("</nav>")[0] ?? "";
+
+		for (const href of ["/add", "/analytics", "/settings"]) {
+			expect(bottombar).toContain(`href="${href}"`);
+		}
+		expect(bottombar).not.toContain('href="/incomes"');
+		expect(bottombar).not.toContain('href="/opening-balance"');
+	});
+
 	it("orders the sidebar brand, menu, then theme toggle in DOM order", async () => {
 		const html = await getPage(session, "/");
 		const sidebar = html.split('class="sidebar"')[1]?.split("</nav>")[0] ?? "";

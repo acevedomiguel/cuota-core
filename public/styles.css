@@ -369,7 +369,7 @@ p, li { text-wrap: pretty; margin: 0; }
 }
 
 /* Narrow screens: keep every destination, the fab, and the 44px coarse-pointer
-   target, but tighten the pill. Four destinations plus the fab fit one row at
+   target, but tighten the pill. Three destinations plus the fab fit one row at
    every supported width, so nothing is hidden or wrapped. */
 @media (max-width: 35rem) {
   .bottombar { padding-inline: 0.25rem; }
