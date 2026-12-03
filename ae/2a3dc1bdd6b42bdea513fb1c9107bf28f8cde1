@@ -1,0 +1,40 @@
+src/app-env.ts
+  s_51fc6ea3a4c77b::t_27135b80d3fc61 3
+Dockerfile
+  s_51fc6ea3a4c77b::t_700bcd6da12830 25-26
+src/views-compiled.ts
+  s_51fc6ea3a4c77b::t_5371512ec56657 988
+src/index.ts
+  s_51fc6ea3a4c77b::t_c4c19193d950df 19
+README.md
+  s_51fc6ea3a4c77b::t_d235f43fa377d0 108
+src/app.ts
+  s_51fc6ea3a4c77b::t_b2b9e105fa1f20 8
+  s_51fc6ea3a4c77b::t_4d5d46e2536971 42,132
+src/routes/export.ts
+  s_51fc6ea3a4c77b::t_dd519c716204b2 70
+migrations/0006_drop_receipts.sql
+  s_51fc6ea3a4c77b::t_dfa2ac21143e72 1-5
+src/home.ts
+  s_51fc6ea3a4c77b::t_b267132717e7f1 66
+migrations/postgres/0006_drop_receipts.sql
+  s_51fc6ea3a4c77b::t_13efe3440c440e 1-5
+compose.yaml
+  s_51fc6ea3a4c77b::t_f18177e2519413 35-36,57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ae2a3dc1bdd6b42bdea513fb1c9107bf28f8cde1",
+  "prompts": {},
+  "sessions": {
+    "s_51fc6ea3a4c77b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc9722efeffe4ebdA0cwfDbGc3",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
