@@ -1,0 +1,21 @@
+test/responsive-layout.test.ts
+  s_51fc6ea3a4c77b::t_7804cc47d67ab8 226-241
+public/styles.css
+  s_51fc6ea3a4c77b::t_8ae08e92007b04 399-404
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "af0af458d1fe444cea97344f3b54ba2fd32cef07",
+  "prompts": {},
+  "sessions": {
+    "s_51fc6ea3a4c77b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc9722efeffe4ebdA0cwfDbGc3",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
