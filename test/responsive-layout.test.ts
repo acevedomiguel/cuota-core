@@ -239,3 +239,21 @@ describe("form field spacing (MIL-232)", () => {
 		}
 	});
 });
+
+describe("phone touch targets (MIL-154)", () => {
+	it("styles the export date inputs like the year select", () => {
+		// `.year-form` styled only the select, so the From/To date inputs stayed
+		// native boxes: ~22px tall and square, under the 44px coarse target.
+		const body = ruleBody(".year-form input");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/min-block-size:\s*var\(--target-size\)/);
+		expect(body).toMatch(/border-radius:\s*var\(--radius-s\)/);
+	});
+
+	it("gives each settings card action link a full-height tap target", () => {
+		const body = ruleBody(".settings-card > a");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/display:\s*flex/);
+		expect(body).toMatch(/min-block-size:\s*var\(--target-size\)/);
+	});
+});
