@@ -183,3 +183,32 @@ describe("mobile layout integrity (MIL-232, MIL-233)", () => {
 		expect(desktop).toMatch(/grid-area:\s*trend/);
 	});
 });
+
+describe("phone-width header and export form fit (MIL-236)", () => {
+	it("lets the analytics export controls wrap instead of widening the page", () => {
+		// The From/To date inputs and the download button sat on one unbreakable
+		// flex row, so their min-content grew the whole app column past the
+		// viewport and the top bar stretched with it.
+		const body = ruleBody(".year-form");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/flex-wrap:\s*wrap/);
+	});
+
+	it("keeps the top-bar action at its natural width", () => {
+		const body = ruleBody(".topbar form");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/flex:\s*none/);
+	});
+
+	it("scales a long page title to a single line on a phone", () => {
+		const narrow = mediaBlock("(max-width: 30rem)");
+		expect(narrow).not.toBe("");
+		expect(narrow).toMatch(/\.topbar \.wordmark-long\s*\{[^}]*font-size:\s*clamp\(/);
+		expect(narrow).toMatch(/\.topbar \.wordmark-long\s*\{[^}]*white-space:\s*nowrap/);
+	});
+
+	it("does not use the narrow header block to hide overflow", () => {
+		const narrow = mediaBlock("(max-width: 30rem)");
+		expect(narrow).not.toMatch(/overflow(-x)?:\s*(hidden|clip)/);
+	});
+});

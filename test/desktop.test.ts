@@ -91,4 +91,14 @@ describe("desktop layout hooks", () => {
 		expect(css).toContain(".sidebar");
 		expect(css).toContain("dash-grid");
 	});
+
+	it("marks the long two-word titles so they scale on a phone (MIL-236)", async () => {
+		for (const path of ["/analytics", "/settings", "/about"]) {
+			expect(await getPage(session, path), path).toContain('class="wordmark wordmark-long"');
+		}
+		// The one-word home brand keeps the full size and is not marked.
+		const home = await getPage(session, "/");
+		expect(home).toContain('class="wordmark">cuo<em>ta</em>');
+		expect(home).not.toContain("wordmark-long");
+	});
 });
