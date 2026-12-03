@@ -1,0 +1,44 @@
+src/routes/settings.ts
+  s_51fc6ea3a4c77b::t_350ce72f3ef0ee 6-16,42-52,59-60,114-174
+  s_51fc6ea3a4c77b::t_dc4fb9ab7e4b13 175
+migrations/postgres/0007_invoice_readers.sql
+  s_51fc6ea3a4c77b::t_ac6ec57f14203a 1-21
+src/invoice-readers.ts
+  s_51fc6ea3a4c77b::t_ec9760a9cb230a 1-180
+src/deepseek.ts
+  s_51fc6ea3a4c77b::t_2a16c3723a5724 98
+src/routes/scan.ts
+  s_51fc6ea3a4c77b::t_ad68b0427bd8f9 1-4,11,101-108
+src/views/settings.ejs
+  s_51fc6ea3a4c77b::t_930032d452127d 107-207
+src/config.ts
+  s_51fc6ea3a4c77b::t_af9ddeaff609db 21-22
+public/styles.css
+  s_51fc6ea3a4c77b::t_cee1b3bbd772c2 765-794
+migrations/0007_invoice_readers.sql
+  s_51fc6ea3a4c77b::t_414be91f23fba0 1-21
+scripts/build-views.ts
+  s_51fc6ea3a4c77b::t_813a0cbc24e7d3 21,44
+src/views-compiled.ts
+  s_51fc6ea3a4c77b::t_ecc5d068b8e1ba 48,71,136,159,219,242,335,358,454,477,642,665,804,827,900,923,1052,1075,1262,1285,1356,1379,1498,1521,1594,1617,1798,1821,1897,1920
+  s_51fc6ea3a4c77b::t_8c8f308ad2375e 1674-1754
+test/invoice-readers.test.ts
+  s_51fc6ea3a4c77b::t_635a184282c54f 1-118,125-141,143-150,152-166,168-235
+  s_51fc6ea3a4c77b::t_d16d04bec0c66c 119-124,142,151,167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3a1af84fa897a90ba4e824116ce200474f10948d",
+  "prompts": {},
+  "sessions": {
+    "s_51fc6ea3a4c77b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc9722efeffe4ebdA0cwfDbGc3",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
