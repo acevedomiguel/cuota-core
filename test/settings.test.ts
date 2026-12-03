@@ -79,6 +79,30 @@ describe("settings page", () => {
 		expect(html).toContain('href="/opening-balance"');
 	});
 
+	it("groups the settings under named sections, one heading level deep", async () => {
+		const session = await signUpAndLogIn(MIKE, "twelve-chars-ok", "Mike");
+
+		const html = await getPage(session, "/settings");
+
+		// Three labelled groups; the Appearance card is its own titled section.
+		for (const [id, label] of [
+			["money-group", "Money"],
+			["security-group", "Security"],
+			["app-group", "App"],
+		] as const) {
+			expect(html).toContain(`<section class="settings-group" aria-labelledby="${id}">`);
+			expect(html).toContain(`<h2 id="${id}" class="group-title">${label}</h2>`);
+		}
+		// Card titles sit one level below the group headings.
+		for (const id of ["salary-title", "opening-title", "passkeys-title", "password-title", "about-link-title"]) {
+			expect(html).toContain(`<h3 id="${id}">`);
+		}
+		// The Appearance card keeps its single legend as the section name, so
+		// there is no duplicate heading for it.
+		expect(html).toMatch(/<legend id="appearance-title">Appearance<\/legend>/);
+		expect(html).not.toContain('id="appearance-group"');
+	});
+
 	it("never shows the other user's passkeys", async () => {
 		const session = await signUpAndLogIn(MIKE, "twelve-chars-ok", "Mike");
 		await signUpAndLogIn(RICHEL, "twelve-chars-ok", "Richel");

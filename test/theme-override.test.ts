@@ -201,13 +201,27 @@ describe("theme override: settings control", () => {
 		expect(html).toMatch(/data-system-theme[^>]*>System \(currently (light|dark)\)</);
 	});
 
-	it("places Appearance between Passkeys and Change password", () => {
-		const passkeys = html.indexOf("Passkeys");
-		const appearance = html.indexOf("Appearance");
-		const password = html.indexOf("Change password");
-		expect(passkeys).toBeGreaterThan(-1);
-		expect(appearance).toBeGreaterThan(passkeys);
-		expect(password).toBeGreaterThan(appearance);
+	it("groups the settings in order: Money, Security, Appearance, App", () => {
+		const at = (needle: string) => {
+			const i = html.indexOf(needle);
+			expect(i, needle).toBeGreaterThan(-1);
+			return i;
+		};
+		const money = at('id="money-group"');
+		const security = at('id="security-group"');
+		const appearance = at('aria-labelledby="appearance-title"');
+		const app = at('id="app-group"');
+
+		expect(money).toBeLessThan(security);
+		expect(security).toBeLessThan(appearance);
+		expect(appearance).toBeLessThan(app);
+
+		// Each card sits inside its group, in order.
+		expect(at("Salary")).toBeLessThan(at("Opening balance"));
+		expect(at("Opening balance")).toBeLessThan(security);
+		expect(at("Passkeys")).toBeLessThan(at("Change password"));
+		expect(at("Change password")).toBeLessThan(appearance);
+		expect(at("About this app")).toBeGreaterThan(app);
 	});
 
 	it("keeps a single visible heading that also names the card", () => {

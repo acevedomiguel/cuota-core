@@ -746,9 +746,21 @@ a:focus-visible {
 /* ---------- settings ---------- */
 
 .settings-card { display: grid; gap: 1rem; align-content: start; }
-.settings-card h2 { font-size: 1.0625rem; font-weight: 650; }
+.settings-card h3 { font-size: 1.0625rem; font-weight: 650; }
 .settings-card form { display: grid; gap: 1rem; align-content: start; }
 .settings-card .btn.secondary { inline-size: 100%; }
+
+/* Named groups of settings: a small muted label above the cards, then the cards
+   themselves, with the same 1rem rhythm the rest of the page uses. */
+.settings-group { display: grid; gap: 1rem; align-content: start; }
+.settings-group > .group-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-inline: 0.25rem;
+}
 
 /* ---------- appearance control ---------- */
 
