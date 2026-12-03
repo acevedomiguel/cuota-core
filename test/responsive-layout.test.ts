@@ -152,6 +152,17 @@ describe("mobile layout integrity (MIL-232, MIL-233)", () => {
 		expect(body).toMatch(/min-inline-size:\s*0/);
 	});
 
+	it("caps the field track so no control can widen it (MIL-232)", () => {
+		// Resetting the input's own min size was not enough: `.field` is a grid
+		// whose implicit `auto` track grows to the widest child, so the native
+		// date control still escaped the column on iOS. minmax(0, 1fr) pins the
+		// track to the form column at every width, whatever a control's
+		// intrinsic width happens to be.
+		const body = ruleBody(".field");
+		expect(body).not.toBe("");
+		expect(body).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+	});
+
 	it("gives the dashboard regions a base grid and gap below the desktop breakpoint (MIL-233)", () => {
 		const desktop = styles.indexOf("@media (min-width: 64rem)");
 		expect(desktop).toBeGreaterThan(-1);
