@@ -985,13 +985,7 @@ about = __locals.about,
     ; __append(escapeFn( e.shareLabel ))
     ; __append(" ")
     ; __append(escapeFn( e.share ))
-    ; __append("</div>\n              ")
-    ;  if (e.receipt) { 
-    ; __append("<div class=\"share\"><a href=\"/expenses/")
-    ; __append(escapeFn( e.id ))
-    ; __append("/photo\">View receipt</a></div>")
-    ;  } 
-    ; __append("\n            </div>\n          </li>\n        ")
+    ; __append("</div>\n            </div>\n          </li>\n        ")
     ;  }); 
     ; __append("\n      </ul>\n    ")
     ;  } 

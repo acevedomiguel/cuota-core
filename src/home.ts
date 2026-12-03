@@ -7,15 +7,12 @@ import { formatHKD, sharesForExpense } from "./calc.js";
 import { listUsers } from "./db.js";
 import { latestSnapshot, listExpenses, listIncomes, openingEvent } from "./ledger.js";
 import type { SqlDatabase } from "./ports.js";
-import { expensesWithReceipts } from "./receipts.js";
 import { currentRatio, listSharingRules, sharingResolver } from "./sharing.js";
 import { todayInHongKong } from "./time.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export interface ExpenseView {
-	/** The expense's id, so its receipt can be linked. */
-	id: number;
 	description: string;
 	/** `llama` for the first user, `mono` for the second. */
 	tone: "llama" | "mono";
@@ -25,8 +22,6 @@ export interface ExpenseView {
 	paid: string;
 	shareLabel: string;
 	share: string;
-	/** True when a receipt photo is stored for this expense. */
-	receipt: boolean;
 }
 
 export interface HomeView {
@@ -68,12 +63,7 @@ function shortDate(iso: string): string {
 	return `${MONTHS[Number(month) - 1]} ${Number(day)}`;
 }
 
-export async function buildHome(
-	db: SqlDatabase,
-	viewerId: number,
-	/** When set, a receipt older than this instant is not linked. */
-	receiptsNotBefore?: string,
-): Promise<HomeView> {
+export async function buildHome(db: SqlDatabase, viewerId: number): Promise<HomeView> {
 	const users = await listUsers(db);
 	const [first, second] = users;
 	const [incomes, allExpenses, snapshot, balance, opening, rules] = await Promise.all([
@@ -126,11 +116,6 @@ export async function buildHome(
 	const even = Math.abs(balance) <= 1;
 
 	const recentExpenses = allExpenses.slice(0, 10);
-	const withReceipts = await expensesWithReceipts(
-		db,
-		recentExpenses.map((e) => e.id),
-		receiptsNotBefore,
-	);
 
 	const recent = recentExpenses.map<ExpenseView>((e) => {
 		const at = splitAt(e.created_at);
@@ -139,7 +124,6 @@ export async function buildHome(
 		const viewerShare = viewerId === firstId ? shares.a : shares.b;
 		const otherShare = viewerId === firstId ? shares.b : shares.a;
 		return {
-			id: e.id,
 			description: e.description,
 			tone: tone(e.payer_id),
 			when: whenLabel(e.date, today),
@@ -147,7 +131,6 @@ export async function buildHome(
 			paid: formatHKD(e.amount_cents),
 			shareLabel: viewerIsPayer ? "their share" : "your share",
 			share: formatHKD(viewerIsPayer ? otherShare : viewerShare),
-			receipt: withReceipts.has(e.id),
 		};
 	});
 

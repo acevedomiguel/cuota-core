@@ -26,7 +26,6 @@ const server = spawn('node', ['build/server/main.js'], {
     ...process.env,
     PORT: String(PORT),
     DATABASE_URL: `file:${join(tmp, 'cuota.db')}`,
-    RECEIPTS_DIR: join(tmp, 'receipts'),
     ALLOWED_EMAILS: `${ALEX.email},${SAM.email}`,
   },
   stdio: ['ignore', 'pipe', 'pipe'],
