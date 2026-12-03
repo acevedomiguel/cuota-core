@@ -762,6 +762,36 @@ a:focus-visible {
   padding-inline: 0.25rem;
 }
 
+/* Saved AI providers: a compact summary that expands to the edit form. */
+.providers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.provider > details {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-s);
+  padding: 0.75rem 1rem;
+}
+.provider.active > details { border-color: var(--accent); }
+.provider summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.provider .pmeta,
+.provider .pkey { font-weight: 400; font-size: 0.8125rem; color: var(--ink-2); }
+.provider .pkey { font-variant-numeric: tabular-nums; }
+.provider .badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.provider details form { margin-block-start: 0.75rem; }
+.provider-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.75rem; }
+.provider-actions form { display: block; margin: 0; }
+
 /* ---------- appearance control ---------- */
 
 .appearance {

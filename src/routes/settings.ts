@@ -3,6 +3,17 @@ import type { Context } from "hono";
 import type { AppEnv } from "../app-env.js";
 import { hashPassword, passwordLongEnough, verifyPassword } from "../auth.js";
 import { updatePasswordHash } from "../db.js";
+import {
+	FALLBACK_MODEL,
+	createReader,
+	deleteReader,
+	getReader,
+	listReaders,
+	maskKey,
+	setActiveReader,
+	updateReader,
+	validateReaderInput,
+} from "../invoice-readers.js";
 import { deletePasskey, getPasskeyById, listPasskeysByUser } from "../passkeys.js";
 import { renderView } from "../views.js";
 
@@ -28,12 +39,25 @@ async function renderSettingsHtml(c: Context<AppEnv>, extra: SettingsNotice = {}
 		lastUsed: passkey.lastUsedAt ? passkey.lastUsedAt.slice(0, 10) : null,
 	}));
 
+	// The key is never re-rendered: the row only carries a mask.
+	const providers = (await listReaders(c.get("db"))).map((reader) => ({
+		id: reader.id,
+		name: reader.name,
+		provider: reader.provider,
+		model: reader.model,
+		endpoint: reader.endpoint,
+		maskedKey: maskKey(reader.apiKey),
+		isActive: reader.isActive,
+	}));
+
 	return renderView("settings", {
 		title: "Settings",
 		authenticated: true,
 		csrfToken: c.get("csrfToken"),
 		user: { name: user.name, email: user.email },
 		passkeys,
+		providers,
+		defaultModel: FALLBACK_MODEL,
 		...extra,
 	});
 }
@@ -85,6 +109,68 @@ app.post("/settings/password", async (c) => {
 	// The session row and cookie are untouched on purpose: changing a password
 	// re-authenticates, it does not end the session that made the change.
 	return c.redirect("/settings", 303);
+});
+
+/** A saved provider, or the shared error page when the id is unknown. */
+async function providerOrNull(c: Context<AppEnv>, raw: string) {
+	const id = Number(raw);
+	if (!Number.isInteger(id) || id < 1) return null;
+	return await getReader(c.get("db"), id);
+}
+
+app.post("/settings/providers", async (c) => {
+	const user = c.get("user");
+	if (!user) return c.redirect("/login", 303);
+
+	const parsed = validateReaderInput(await c.req.parseBody(), { requireKey: true });
+	if (!parsed.ok) return c.html(await renderSettingsHtml(c, { error: parsed.error }), 422);
+
+	// The first provider added becomes the one /scan uses, so it works without a
+	// second step.
+	const isFirst = (await listReaders(c.get("db"))).length === 0;
+	const created = await createReader(c.get("db"), parsed.value);
+	if (isFirst) await setActiveReader(c.get("db"), created.id);
+
+	return c.redirect("/settings#ai-providers", 303);
+});
+
+app.post("/settings/providers/:id", async (c) => {
+	const user = c.get("user");
+	if (!user) return c.redirect("/login", 303);
+
+	const existing = await providerOrNull(c, c.req.param("id"));
+	if (!existing) return c.html(renderView("error", { title: "Provider not found", authenticated: true }), 404);
+
+	const parsed = validateReaderInput(await c.req.parseBody(), { requireKey: false });
+	if (!parsed.ok) return c.html(await renderSettingsHtml(c, { error: parsed.error }), 422);
+
+	await updateReader(c.get("db"), existing.id, parsed.value);
+	return c.redirect("/settings#ai-providers", 303);
+});
+
+app.post("/settings/providers/:id/use", async (c) => {
+	const user = c.get("user");
+	if (!user) return c.redirect("/login", 303);
+
+	const existing = await providerOrNull(c, c.req.param("id"));
+	if (!existing) return c.html(renderView("error", { title: "Provider not found", authenticated: true }), 404);
+
+	await setActiveReader(c.get("db"), existing.id);
+	return c.redirect("/settings#ai-providers", 303);
+});
+
+app.post("/settings/providers/:id/delete", async (c) => {
+	const user = c.get("user");
+	if (!user) return c.redirect("/login", 303);
+
+	const existing = await providerOrNull(c, c.req.param("id"));
+	// Deleting an already-gone provider is an idempotent redirect, like a passkey.
+	if (!existing) return c.redirect("/settings#ai-providers", 303);
+
+	await deleteReader(c.get("db"), existing.id);
+	// Nothing is promoted: with no active row, /scan falls back to the env reader
+	// (or reports that reading is not set up).
+	return c.redirect("/settings#ai-providers", 303);
 });
 
 export default app;

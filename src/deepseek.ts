@@ -95,7 +95,7 @@ export async function readInvoice(
 
 	let response: Response;
 	try {
-		response = await doFetch(ENDPOINT, {
+		response = await doFetch(config.endpoint ?? ENDPOINT, {
 			method: "POST",
 			headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
 			body: JSON.stringify(buildInvoiceRequest(image, config.model ?? DEFAULT_MODEL)),
