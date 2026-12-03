@@ -182,8 +182,12 @@ p, li { text-wrap: pretty; margin: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding-block: 0.25rem;
 }
+
+/* The action keeps its natural width; the title yields the space. */
+.topbar form { flex: none; }
 
 .wordmark {
   font-size: clamp(2.25rem, 1.8rem + 2.25vw, 2.625rem);
@@ -192,6 +196,17 @@ p, li { text-wrap: pretty; margin: 0; }
 }
 
 .wordmark em { font-style: normal; color: var(--accent); }
+
+/* A two-word page title shares the bar with the sign-out button. At full size
+   it would wrap both the title and the button onto two lines on a phone, so the
+   title scales down to a single line that fits beside the action. The one-word
+   brand ("cuota") is short enough and is not marked. */
+@media (max-width: 30rem) {
+  .topbar .wordmark-long {
+    font-size: clamp(1rem, 5.2vw, 2.25rem);
+    white-space: nowrap;
+  }
+}
 
 .period {
   color: var(--ink-2);
@@ -632,7 +647,7 @@ a:focus-visible {
 }
 
 /* compact year picker, not the full-width form field */
-.year-form { display: flex; align-items: center; gap: 0.5rem; }
+.year-form { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .year-form label { font-size: 0.875rem; font-weight: 550; color: var(--ink-2); }
 .year-form select {
   min-block-size: var(--target-size);

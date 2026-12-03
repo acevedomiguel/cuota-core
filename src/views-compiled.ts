@@ -366,7 +366,7 @@ about = __locals.about,
   viewer = __locals.viewer,
   year = __locals.year;
     ; __append( include("_head") )
-    ; __append("\n<main class=\"app form-page\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark\">about <em>cuota</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append("\n<main class=\"app form-page\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark wordmark-long\">about <em>cuota</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
     ; __append(escapeFn( csrfToken ))
     ; __append("\">\n      <button class=\"btn secondary\" type=\"submit\">Sign out</button>\n    </form>\n  </header>\n\n  <section class=\"card about-card\" aria-labelledby=\"about-title\">\n    <h1 id=\"about-title\" class=\"section-title\">Cuota means &ldquo;your share.&rdquo;</h1>\n    <p>A private, two-person expense tracker that splits shared costs in proportion to each person&rsquo;s income.</p>\n\n    <dl class=\"about-meta\">\n      <div>\n        <dt>Version</dt>\n        <dd>")
     ; __append(escapeFn( version ))
@@ -669,7 +669,7 @@ about = __locals.about,
   viewer = __locals.viewer,
   year = __locals.year;
     ; __append( include("_head") )
-    ; __append("\n<main class=\"app\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark\">spending <em>analytics</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append("\n<main class=\"app\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark wordmark-long\">spending <em>analytics</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
     ; __append(escapeFn( csrfToken ))
     ; __append("\">\n      <button class=\"btn secondary\" type=\"submit\">Sign out</button>\n    </form>\n  </header>\n\n  <section class=\"card analytics-total\" aria-labelledby=\"analytics-total-title\">\n    <form class=\"year-form\" action=\"/analytics\" method=\"get\">\n      <label for=\"year\">Year</label>\n      <select id=\"year\" name=\"year\">\n        ")
     ;  analytics.years.forEach(function (y) { 
@@ -1613,7 +1613,7 @@ about = __locals.about,
   viewer = __locals.viewer,
   year = __locals.year;
     ; __append( include("_head") )
-    ; __append("\n<main class=\"app form-page\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark\">your <em>settings</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append("\n<main class=\"app form-page\">\n\n  <header class=\"topbar\">\n    <div class=\"wordmark wordmark-long\">your <em>settings</em></div>\n    <form action=\"/logout\" method=\"post\">\n      <input type=\"hidden\" name=\"_csrf\" value=\"")
     ; __append(escapeFn( csrfToken ))
     ; __append("\">\n      <button class=\"btn secondary\" type=\"submit\">Sign out</button>\n    </form>\n  </header>\n\n  ")
     ;  if (typeof error !== "undefined" && error) { 
