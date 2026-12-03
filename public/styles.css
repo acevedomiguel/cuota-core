@@ -396,6 +396,12 @@ p, li { text-wrap: pretty; margin: 0; }
 
 form { display: grid; gap: 1rem; }
 
+/* The Add and Scan forms: the field column and the aside stack with the app's
+   1rem gap at every width, so a field's shadow never paints over the block
+   below it. Only the desktop column template lives in the 64rem block. */
+.form-grid { display: grid; gap: 1rem; align-content: start; }
+.form-fields { display: grid; gap: 1rem; align-content: start; }
+
 .field {
   display: grid;
   /* The implicit `auto` track grew to the widest child, so iOS's native date
@@ -957,9 +963,7 @@ a:focus-visible {
 	.analytics-cats { grid-area: cats; }
 
 	.form-grid {
-		display: grid;
 		grid-template-columns: 3fr 2fr;
-		gap: 1rem;
 		align-items: start;
 	}
 	.form-grid .form-aside { display: grid; gap: 1rem; align-content: start; position: sticky; inset-block-start: 2.5rem; }

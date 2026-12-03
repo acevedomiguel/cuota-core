@@ -223,3 +223,19 @@ describe("phone-width header and export form fit (MIL-236)", () => {
 		expect(narrow).not.toMatch(/overflow(-x)?:\s*(hidden|clip)/);
 	});
 });
+
+describe("form field spacing (MIL-232)", () => {
+	it("gives the form field column and the aside the base 1rem gap", () => {
+		// `.form-grid` and `.form-fields` were only styled inside the 64rem
+		// block, so on a phone every field touched the next and the date
+		// input's shadow painted over the preview below it.
+		const desktop = styles.indexOf("@media (min-width: 64rem)");
+		expect(desktop).toBeGreaterThan(-1);
+		for (const selector of [".form-grid", ".form-fields"]) {
+			const body = ruleBody(selector);
+			expect(body, selector).toMatch(/display:\s*grid/);
+			expect(body, selector).toMatch(/gap:\s*1rem/);
+			expect(firstRuleIndex(selector), `${selector} must be defined outside the desktop block`).toBeLessThan(desktop);
+		}
+	});
+});
