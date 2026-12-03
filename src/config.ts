@@ -18,6 +18,8 @@ export interface InvoiceReaderConfig {
 	apiKey: string;
 	/** Model override; the reader has its own default. */
 	model?: string;
+	/** Endpoint override for an OpenAI-compatible provider; DeepSeek has a fixed one. */
+	endpoint?: string;
 }
 
 /** Optional contact block on the about page. */

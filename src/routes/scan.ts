@@ -1,12 +1,14 @@
-// Scan an invoice: take a photo, ask DeepSeek to read the amount, and land on
-// the ordinary add-expense form pre-filled for the user to confirm. Nothing is
-// written here — the ledger only ever changes when the user saves the form.
+// Scan an invoice: take a photo, ask the configured provider to read the amount,
+// and land on the ordinary add-expense form pre-filled for the user to confirm.
+// Nothing is written here — the ledger only ever changes when the user saves the
+// form.
 
 import { Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { UNCATEGORIZED } from "../categories.js";
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES, readInvoice } from "../deepseek.js";
 import type { AppEnv } from "../app-env.js";
+import { activeReader, readerOptions } from "../invoice-readers.js";
 import type { InvoiceReading } from "../invoice.js";
 import { renderView } from "../views.js";
 import { DESCRIPTION_MAX, formLocals, viewLocals } from "./expenses.js";
@@ -96,7 +98,14 @@ app.post("/scan", async (c) => {
 	if (problem === "type") return back("That file isn't a JPEG, PNG, GIF, or WebP image.", 422);
 	if (problem === "size") return back(OVERSIZE_MESSAGE, 422);
 
-	const result = await readInvoice(c.get("config").invoiceReader ?? null, { bytes: new Uint8Array(await photo.arrayBuffer()), mimeType: photo.type });
+	// A provider saved in settings wins; the env var is the fallback for a
+	// deployment that has not configured one yet.
+	const reader = await activeReader(c.get("db"));
+	const readerConfig = reader ? readerOptions(reader) : (c.get("config").invoiceReader ?? null);
+	const result = await readInvoice(readerConfig, {
+		bytes: new Uint8Array(await photo.arrayBuffer()),
+		mimeType: photo.type,
+	});
 	if (!result.ok) {
 		if (result.reason === "not-configured") {
 			return back("Photo reading isn't set up on this deployment yet.", 503);

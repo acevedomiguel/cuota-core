@@ -45,6 +45,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -67,6 +68,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -131,6 +133,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -153,6 +156,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -212,6 +216,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -234,6 +239,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -326,6 +332,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -348,6 +355,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -443,6 +451,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -465,6 +474,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -629,6 +639,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -651,6 +662,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -789,6 +801,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -811,6 +824,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -883,6 +897,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -905,6 +920,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1033,6 +1049,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1055,6 +1072,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1241,6 +1259,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1263,6 +1282,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1333,6 +1353,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1355,6 +1376,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1473,6 +1495,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1495,6 +1518,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1567,6 +1591,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1589,6 +1614,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1645,7 +1671,87 @@ about = __locals.about,
     ;  } 
     ; __append("\n\n      <button class=\"btn secondary\" type=\"button\" id=\"passkeyRegisterButton\" disabled>\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z\" fill=\"currentColor\"/></svg>\n        Register a new passkey\n      </button>\n      <p class=\"hint\" id=\"passkeyRegisterStatus\" role=\"status\" aria-live=\"polite\" data-passkey-status>Use this device to add another passkey.</p>\n    </section>\n\n    <section class=\"card settings-card\" aria-labelledby=\"password-title\">\n      <h3 id=\"password-title\">Change password</h3>\n      <form action=\"/settings/password\" method=\"post\">\n        <input type=\"hidden\" name=\"_csrf\" value=\"")
     ; __append(escapeFn( csrfToken ))
-    ; __append("\">\n        <div class=\"field\">\n          <label for=\"current\">Current password</label>\n          <input id=\"current\" name=\"current\" type=\"password\" autocomplete=\"current-password\" required>\n        </div>\n        <div class=\"field\">\n          <label for=\"next\">New password</label>\n          <input id=\"next\" name=\"next\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>\n        </div>\n        <button class=\"btn\" type=\"submit\">Change password</button>\n      </form>\n    </section>\n  </section>\n\n  <section class=\"card settings-card\" aria-labelledby=\"appearance-title\" data-theme-control>\n    <fieldset class=\"appearance\">\n      <legend id=\"appearance-title\">Appearance</legend>\n      <p class=\"hint\">Follow this device, or choose a theme for Cuota on this browser.</p>\n      <div class=\"appearance-options\">\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"system\" checked>\n          <span>System</span>\n        </label>\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"light\">\n          <span>Light</span>\n        </label>\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"dark\">\n          <span>Dark</span>\n        </label>\n      </div>\n      <p class=\"hint\" data-system-theme>System (currently light)</p>\n    </fieldset>\n  </section>\n\n  <section class=\"settings-group\" aria-labelledby=\"app-group\">\n    <h2 id=\"app-group\" class=\"group-title\">App</h2>\n\n    <section class=\"card settings-card\" aria-labelledby=\"about-link-title\">\n      <h3 id=\"about-link-title\">About this app</h3>\n      <p class=\"hint\">Who built Cuota, the running version, and how to get in touch.</p>\n      <a href=\"/about\">About Cuota</a>\n    </section>\n  </section>\n\n</main>\n\n")
+    ; __append("\">\n        <div class=\"field\">\n          <label for=\"current\">Current password</label>\n          <input id=\"current\" name=\"current\" type=\"password\" autocomplete=\"current-password\" required>\n        </div>\n        <div class=\"field\">\n          <label for=\"next\">New password</label>\n          <input id=\"next\" name=\"next\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>\n        </div>\n        <button class=\"btn\" type=\"submit\">Change password</button>\n      </form>\n    </section>\n  </section>\n\n  <section class=\"card settings-card\" aria-labelledby=\"appearance-title\" data-theme-control>\n    <fieldset class=\"appearance\">\n      <legend id=\"appearance-title\">Appearance</legend>\n      <p class=\"hint\">Follow this device, or choose a theme for Cuota on this browser.</p>\n      <div class=\"appearance-options\">\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"system\" checked>\n          <span>System</span>\n        </label>\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"light\">\n          <span>Light</span>\n        </label>\n        <label>\n          <input type=\"radio\" name=\"color-scheme\" value=\"dark\">\n          <span>Dark</span>\n        </label>\n      </div>\n      <p class=\"hint\" data-system-theme>System (currently light)</p>\n    </fieldset>\n  </section>\n\n  <section class=\"settings-group\" id=\"ai-providers\" aria-labelledby=\"ai-title\">\n    <h2 id=\"ai-title\" class=\"group-title\">AI providers</h2>\n\n    <section class=\"card settings-card\" aria-labelledby=\"providers-title\">\n      <h3 id=\"providers-title\">Invoice reading</h3>\n      <p class=\"hint\">Which AI reads a scanned invoice. The chosen provider is used on the Scan page; with none chosen, the deployment's built-in key is used if it has one.</p>\n\n      ")
+    ;  if (providers.length === 0) { 
+    ; __append("\n        <p class=\"muted\">No providers yet.</p>\n      ")
+    ;  } else { 
+    ; __append("\n        <ul class=\"providers\">\n          ")
+    ;  providers.forEach(function (provider) { 
+    ; __append("\n            <li class=\"provider")
+    ; __append(escapeFn( provider.isActive ? " active" : "" ))
+    ; __append("\">\n              <details>\n                <summary>\n                  <span class=\"pname\">")
+    ; __append(escapeFn( provider.name ))
+    ; __append("</span>\n                  <span class=\"pmeta\">")
+    ; __append(escapeFn( provider.provider === "deepseek" ? "DeepSeek" : "OpenAI-compatible" ))
+    ; __append(" · ")
+    ; __append(escapeFn( provider.model || defaultModel ))
+    ; __append("</span>\n                  <span class=\"pkey\">")
+    ; __append(escapeFn( provider.maskedKey ))
+    ; __append("</span>\n                  ")
+    ;  if (provider.isActive) { 
+    ; __append("<span class=\"badge\">In use</span>")
+    ;  } 
+    ; __append("\n                </summary>\n\n                <form action=\"/settings/providers/")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" method=\"post\">\n                  <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append(escapeFn( csrfToken ))
+    ; __append("\">\n                  <div class=\"field\">\n                    <label for=\"name-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\">Name</label>\n                    <input id=\"name-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" name=\"name\" type=\"text\" value=\"")
+    ; __append(escapeFn( provider.name ))
+    ; __append("\" required>\n                  </div>\n                  <div class=\"field\">\n                    <label for=\"provider-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\">Provider</label>\n                    <select id=\"provider-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" name=\"provider\">\n                      <option value=\"deepseek\" ")
+    ; __append(escapeFn( provider.provider === "deepseek" ? "selected" : "" ))
+    ; __append(">DeepSeek</option>\n                      <option value=\"openai-compatible\" ")
+    ; __append(escapeFn( provider.provider === "openai-compatible" ? "selected" : "" ))
+    ; __append(">OpenAI-compatible</option>\n                    </select>\n                  </div>\n                  <div class=\"field\">\n                    <label for=\"key-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\">API key</label>\n                    <input id=\"key-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" name=\"api_key\" type=\"password\" autocomplete=\"off\"\n                           placeholder=\"")
+    ; __append(escapeFn( provider.maskedKey ))
+    ; __append(" — leave blank to keep\">\n                  </div>\n                  <div class=\"field\">\n                    <label for=\"model-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\">Model</label>\n                    <input id=\"model-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" name=\"model\" type=\"text\" value=\"")
+    ; __append(escapeFn( provider.model || "" ))
+    ; __append("\" placeholder=\"")
+    ; __append(escapeFn( defaultModel ))
+    ; __append("\">\n                  </div>\n                  <div class=\"field\">\n                    <label for=\"endpoint-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\">Endpoint</label>\n                    <input id=\"endpoint-")
+    ; __append(escapeFn( provider.id ))
+    ; __append("\" name=\"endpoint\" type=\"text\" value=\"")
+    ; __append(escapeFn( provider.endpoint || "" ))
+    ; __append("\" placeholder=\"https://… (OpenAI-compatible only)\">\n                  </div>\n                  <button class=\"btn\" type=\"submit\">Save changes</button>\n                </form>\n\n                <div class=\"provider-actions\">\n                  ")
+    ;  if (!provider.isActive) { 
+    ; __append("\n                    <form action=\"/settings/providers/")
+    ; __append(escapeFn( provider.id ))
+    ; __append("/use\" method=\"post\">\n                      <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append(escapeFn( csrfToken ))
+    ; __append("\">\n                      <button class=\"btn secondary\" type=\"submit\">Use this provider</button>\n                    </form>\n                  ")
+    ;  } 
+    ; __append("\n                  <form action=\"/settings/providers/")
+    ; __append(escapeFn( provider.id ))
+    ; __append("/delete\" method=\"post\">\n                    <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append(escapeFn( csrfToken ))
+    ; __append("\">\n                    <button class=\"btn danger\" type=\"submit\" aria-label=\"Delete ")
+    ; __append(escapeFn( provider.name ))
+    ; __append("\">Delete</button>\n                  </form>\n                </div>\n              </details>\n            </li>\n          ")
+    ;  }); 
+    ; __append("\n        </ul>\n      ")
+    ;  } 
+    ; __append("\n    </section>\n\n    <section class=\"card settings-card\" aria-labelledby=\"add-provider-title\">\n      <h3 id=\"add-provider-title\">Add a provider</h3>\n      <form action=\"/settings/providers\" method=\"post\">\n        <input type=\"hidden\" name=\"_csrf\" value=\"")
+    ; __append(escapeFn( csrfToken ))
+    ; __append("\">\n        <div class=\"field\">\n          <label for=\"new-name\">Name</label>\n          <input id=\"new-name\" name=\"name\" type=\"text\" placeholder=\"Work DeepSeek\" required>\n        </div>\n        <div class=\"field\">\n          <label for=\"new-provider\">Provider</label>\n          <select id=\"new-provider\" name=\"provider\">\n            <option value=\"deepseek\">DeepSeek</option>\n            <option value=\"openai-compatible\">OpenAI-compatible</option>\n          </select>\n        </div>\n        <div class=\"field\">\n          <label for=\"new-key\">API key</label>\n          <input id=\"new-key\" name=\"api_key\" type=\"password\" autocomplete=\"off\" required>\n        </div>\n        <div class=\"field\">\n          <label for=\"new-model\">Model</label>\n          <input id=\"new-model\" name=\"model\" type=\"text\" placeholder=\"")
+    ; __append(escapeFn( defaultModel ))
+    ; __append("\">\n        </div>\n        <div class=\"field\">\n          <label for=\"new-endpoint\">Endpoint</label>\n          <input id=\"new-endpoint\" name=\"endpoint\" type=\"text\" placeholder=\"https://… (OpenAI-compatible only)\">\n        </div>\n        <button class=\"btn\" type=\"submit\">Add provider</button>\n      </form>\n    </section>\n  </section>\n\n  <section class=\"settings-group\" aria-labelledby=\"app-group\">\n    <h2 id=\"app-group\" class=\"group-title\">App</h2>\n\n    <section class=\"card settings-card\" aria-labelledby=\"about-link-title\">\n      <h3 id=\"about-link-title\">About this app</h3>\n      <p class=\"hint\">Who built Cuota, the running version, and how to get in touch.</p>\n      <a href=\"/about\">About Cuota</a>\n    </section>\n  </section>\n\n</main>\n\n")
     ; __append( include("_nav", { active: "settings" }) )
     ; __append("\n")
     ; __append( include("_foot", { passkey: true, theme: true }) )
@@ -1689,6 +1795,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1711,6 +1818,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
@@ -1786,6 +1894,7 @@ about = __locals.about,
   categories = __locals.categories,
   csrfToken = __locals.csrfToken,
   dateLabel = __locals.dateLabel,
+  defaultModel = __locals.defaultModel,
   deployed = __locals.deployed,
   descriptions = __locals.descriptions,
   email = __locals.email,
@@ -1808,6 +1917,7 @@ about = __locals.about,
   passkeys = __locals.passkeys,
   pct = __locals.pct,
   preview = __locals.preview,
+  providers = __locals.providers,
   salaries = __locals.salaries,
   ratio = __locals.ratio,
   recent = __locals.recent,
