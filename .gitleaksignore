@@ -4,5 +4,5 @@
 # password, never real credentials. The screenshot script was later removed,
 # so that finding survives only in git history.
 
-d2a852cfae5ef026f253a7324b543dfb04fa57c0:scripts/capture-app-screenshots.mjs:generic-api-key:16
+42b27df17e37419ceee4cabba4445516067d5e65:scripts/capture-app-screenshots.mjs:generic-api-key:16
 208c09ab4447f0f437e48ffef3720e9bf435b8cc:test/auth.test.ts:generic-api-key:77
