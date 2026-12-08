@@ -1,0 +1,27 @@
+.github/workflows/ci.yml
+  s_cef9cda111f269::t_750016ec5122c1 18,46,58,83
+  s_cef9cda111f269::t_7884477be860e3 17,45,57,82
+.github/workflows/pages.yml
+  s_cef9cda111f269::t_5d3f3bb8ddeb0d 25
+  s_cef9cda111f269::t_36aa930d0e875f 42
+  s_cef9cda111f269::t_15b49a05b7fa4d 28,60
+.github/workflows/site-check.yml
+  s_cef9cda111f269::t_a64dffe3bfac58 32,70
+  s_cef9cda111f269::t_966ca1c9c39618 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "149e7f8cbbd8f5ff261d1bfb1679aab71932a7a8",
+  "prompts": {},
+  "sessions": {
+    "s_cef9cda111f269": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dac6547bdffezK01ZHwmqOtrKg",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
